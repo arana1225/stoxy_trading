@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/95c46678f3ac4b33bebe3952e1dae469/artifacts
+end_time: 1753818700353
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 95c46678f3ac4b33bebe3952e1dae469
+run_name: redolent-perch-160
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818698970
+status: 3
+tags: []
+user_id: jigyasaraghav

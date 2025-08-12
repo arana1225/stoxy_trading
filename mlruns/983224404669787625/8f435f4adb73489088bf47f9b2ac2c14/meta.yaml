@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/8f435f4adb73489088bf47f9b2ac2c14/artifacts
+end_time: 1753813275912
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 8f435f4adb73489088bf47f9b2ac2c14
+run_name: victorious-skunk-335
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753813274565
+status: 3
+tags: []
+user_id: jigyasaraghav

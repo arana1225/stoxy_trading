@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/677d1e06861b4a73aad6a9c815d791e0/artifacts
+end_time: 1753818676311
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 677d1e06861b4a73aad6a9c815d791e0
+run_name: carefree-hare-580
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818674965
+status: 3
+tags: []
+user_id: jigyasaraghav

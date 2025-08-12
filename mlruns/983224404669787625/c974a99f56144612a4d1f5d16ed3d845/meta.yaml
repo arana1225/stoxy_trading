@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/c974a99f56144612a4d1f5d16ed3d845/artifacts
+end_time: 1753818610512
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: c974a99f56144612a4d1f5d16ed3d845
+run_name: auspicious-skunk-553
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818609229
+status: 3
+tags: []
+user_id: jigyasaraghav

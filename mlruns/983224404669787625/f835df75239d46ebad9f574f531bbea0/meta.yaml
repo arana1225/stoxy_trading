@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/f835df75239d46ebad9f574f531bbea0/artifacts
+end_time: 1753969353366
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: f835df75239d46ebad9f574f531bbea0
+run_name: powerful-snail-890
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753969351999
+status: 3
+tags: []
+user_id: jigyasaraghav

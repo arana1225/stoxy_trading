@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/f49cd9bd2bea4bf0a54d2f7fec07901c/artifacts
+end_time: 1753818601139
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: f49cd9bd2bea4bf0a54d2f7fec07901c
+run_name: unruly-zebra-602
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818599799
+status: 3
+tags: []
+user_id: jigyasaraghav

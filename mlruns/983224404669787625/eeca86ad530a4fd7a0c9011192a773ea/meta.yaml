@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/eeca86ad530a4fd7a0c9011192a773ea/artifacts
+end_time: 1753818658800
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: eeca86ad530a4fd7a0c9011192a773ea
+run_name: sincere-turtle-654
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818657503
+status: 3
+tags: []
+user_id: jigyasaraghav

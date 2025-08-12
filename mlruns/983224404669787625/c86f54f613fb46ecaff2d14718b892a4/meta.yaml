@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/c86f54f613fb46ecaff2d14718b892a4/artifacts
+end_time: 1753818702976
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: c86f54f613fb46ecaff2d14718b892a4
+run_name: amusing-calf-489
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818701637
+status: 3
+tags: []
+user_id: jigyasaraghav

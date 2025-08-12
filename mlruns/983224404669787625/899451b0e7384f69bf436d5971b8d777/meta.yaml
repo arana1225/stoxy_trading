@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/899451b0e7384f69bf436d5971b8d777/artifacts
+end_time: 1753818701624
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 899451b0e7384f69bf436d5971b8d777
+run_name: entertaining-ape-763
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818700386
+status: 3
+tags: []
+user_id: jigyasaraghav

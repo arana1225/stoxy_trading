@@ -1,0 +1,10 @@
+artifact_location: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/models/m-df57f127c0dd4a53ac689121c0b95112/artifacts
+creation_timestamp: 1753818616135
+experiment_id: '983224404669787625'
+last_updated_timestamp: 1753818617292
+model_id: m-df57f127c0dd4a53ac689121c0b95112
+model_type: null
+name: model
+source_run_id: 3dc40454b61e41af8187fef904a36062
+status: 2
+status_message: null

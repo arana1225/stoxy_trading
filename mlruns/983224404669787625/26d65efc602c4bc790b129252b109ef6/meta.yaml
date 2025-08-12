@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/26d65efc602c4bc790b129252b109ef6/artifacts
+end_time: 1753971019032
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 26d65efc602c4bc790b129252b109ef6
+run_name: delightful-bear-281
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753971017390
+status: 3
+tags: []
+user_id: jigyasaraghav

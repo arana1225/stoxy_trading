@@ -1,0 +1,4 @@
+mlflow==3.1.0
+cloudpickle==3.1.1
+numpy==2.0.2
+tensorflow==2.19.0

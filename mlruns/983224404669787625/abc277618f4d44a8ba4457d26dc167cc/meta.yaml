@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/abc277618f4d44a8ba4457d26dc167cc/artifacts
+end_time: 1753818611867
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: abc277618f4d44a8ba4457d26dc167cc
+run_name: amazing-roo-42
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818610526
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/120fef40b3a3480d876ec7e569430316/artifacts
+end_time: 1753818618615
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 120fef40b3a3480d876ec7e569430316
+run_name: receptive-wren-291
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818617328
+status: 3
+tags: []
+user_id: jigyasaraghav

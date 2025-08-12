@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/52d8b0d813944d8b9d66e93b6e35610b/artifacts
+end_time: 1753814390001
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 52d8b0d813944d8b9d66e93b6e35610b
+run_name: redolent-newt-351
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753814388651
+status: 3
+tags: []
+user_id: jigyasaraghav

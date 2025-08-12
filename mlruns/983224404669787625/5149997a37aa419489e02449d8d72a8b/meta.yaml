@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/5149997a37aa419489e02449d8d72a8b/artifacts
+end_time: 1753818714992
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 5149997a37aa419489e02449d8d72a8b
+run_name: wise-mare-403
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818713701
+status: 3
+tags: []
+user_id: jigyasaraghav

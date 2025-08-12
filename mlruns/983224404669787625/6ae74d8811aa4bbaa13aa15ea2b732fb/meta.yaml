@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/6ae74d8811aa4bbaa13aa15ea2b732fb/artifacts
+end_time: 1753818677581
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 6ae74d8811aa4bbaa13aa15ea2b732fb
+run_name: classy-duck-189
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818676345
+status: 3
+tags: []
+user_id: jigyasaraghav

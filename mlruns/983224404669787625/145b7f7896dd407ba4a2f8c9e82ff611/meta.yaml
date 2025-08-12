@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/145b7f7896dd407ba4a2f8c9e82ff611/artifacts
+end_time: 1753818630622
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 145b7f7896dd407ba4a2f8c9e82ff611
+run_name: omniscient-stag-674
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818629268
+status: 3
+tags: []
+user_id: jigyasaraghav

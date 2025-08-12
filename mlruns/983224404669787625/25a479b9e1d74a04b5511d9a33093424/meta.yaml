@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/25a479b9e1d74a04b5511d9a33093424/artifacts
+end_time: 1753818653441
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 25a479b9e1d74a04b5511d9a33093424
+run_name: blushing-hawk-429
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818652143
+status: 3
+tags: []
+user_id: jigyasaraghav

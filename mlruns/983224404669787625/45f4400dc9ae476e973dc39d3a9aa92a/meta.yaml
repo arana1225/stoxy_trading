@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/45f4400dc9ae476e973dc39d3a9aa92a/artifacts
+end_time: 1753818622657
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 45f4400dc9ae476e973dc39d3a9aa92a
+run_name: adaptable-sow-539
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818621295
+status: 3
+tags: []
+user_id: jigyasaraghav

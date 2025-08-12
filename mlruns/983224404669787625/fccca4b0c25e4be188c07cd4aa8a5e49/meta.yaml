@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/fccca4b0c25e4be188c07cd4aa8a5e49/artifacts
+end_time: 1754080656598
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: fccca4b0c25e4be188c07cd4aa8a5e49
+run_name: powerful-quail-966
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754080654846
+status: 3
+tags: []
+user_id: jigyasaraghav

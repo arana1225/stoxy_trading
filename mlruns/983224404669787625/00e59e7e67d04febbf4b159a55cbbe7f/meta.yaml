@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/00e59e7e67d04febbf4b159a55cbbe7f/artifacts
+end_time: 1753818680244
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 00e59e7e67d04febbf4b159a55cbbe7f
+run_name: clean-worm-961
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818678980
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/d8cb5c71357b4101a74e95eb14256ebb/artifacts
+end_time: 1753818637283
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: d8cb5c71357b4101a74e95eb14256ebb
+run_name: handsome-toad-447
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818635976
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/e9c9bfec241947deb3308a49d646c73e/artifacts
+end_time: 1753818684283
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: e9c9bfec241947deb3308a49d646c73e
+run_name: debonair-chimp-808
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818682929
+status: 3
+tags: []
+user_id: jigyasaraghav

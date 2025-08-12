@@ -1,0 +1,17 @@
+# File: feature_store/feature_store.yaml
+
+project: stoxy
+registry: data/registry.db
+
+provider: local
+
+# For a file-based offline store, use top-level `path:` (not nested under options)
+offline_store:
+  type: file
+  path: ../data/ohlcv_with_indicators
+
+# Online store: your Redis endpoint
+online_store:
+  type: redis
+  redis_address: "redis-15150.c330.asia-south1-1.gce.redns.redis-cloud.com:15150"
+  password: "<YOUR_REDIS_PASSWORD>"   # Omit this line if Redis is unsecured

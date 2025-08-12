@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/5ac15c53e2a240d0a7a19cd551735df8/artifacts
+end_time: 1753955706382
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 5ac15c53e2a240d0a7a19cd551735df8
+run_name: resilient-pig-836
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753955704372
+status: 3
+tags: []
+user_id: jigyasaraghav

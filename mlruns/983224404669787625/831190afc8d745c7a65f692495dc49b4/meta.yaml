@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/831190afc8d745c7a65f692495dc49b4/artifacts
+end_time: 1754059095558
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 831190afc8d745c7a65f692495dc49b4
+run_name: delicate-midge-46
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754059093654
+status: 3
+tags: []
+user_id: jigyasaraghav

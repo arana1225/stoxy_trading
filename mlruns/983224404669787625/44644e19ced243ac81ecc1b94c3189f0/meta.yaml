@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/44644e19ced243ac81ecc1b94c3189f0/artifacts
+end_time: 1753818719143
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 44644e19ced243ac81ecc1b94c3189f0
+run_name: agreeable-deer-357
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818717799
+status: 3
+tags: []
+user_id: jigyasaraghav

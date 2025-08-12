@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/f9239805041149e3b1ca59ff9572d005/artifacts
+end_time: 1753972057200
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: f9239805041149e3b1ca59ff9572d005
+run_name: fortunate-pig-63
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753972055853
+status: 3
+tags: []
+user_id: jigyasaraghav

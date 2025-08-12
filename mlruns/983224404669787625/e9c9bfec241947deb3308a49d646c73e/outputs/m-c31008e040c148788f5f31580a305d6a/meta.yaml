@@ -1,0 +1,6 @@
+destination_id: m-c31008e040c148788f5f31580a305d6a
+destination_type: MODEL_OUTPUT
+source_id: m-c31008e040c148788f5f31580a305d6a
+source_type: RUN_OUTPUT
+step: 0
+tags: {}

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/9c334487291a4db2b9fb1b6d20e230f3/artifacts
+end_time: 1753814388638
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 9c334487291a4db2b9fb1b6d20e230f3
+run_name: bemused-lark-774
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753814386856
+status: 3
+tags: []
+user_id: jigyasaraghav

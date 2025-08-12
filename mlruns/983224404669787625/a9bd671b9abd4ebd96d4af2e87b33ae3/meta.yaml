@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/a9bd671b9abd4ebd96d4af2e87b33ae3/artifacts
+end_time: 1753818664276
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: a9bd671b9abd4ebd96d4af2e87b33ae3
+run_name: big-lamb-370
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818662998
+status: 3
+tags: []
+user_id: jigyasaraghav

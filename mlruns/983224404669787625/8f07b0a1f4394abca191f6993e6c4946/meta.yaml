@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/8f07b0a1f4394abca191f6993e6c4946/artifacts
+end_time: 1753818722186
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 8f07b0a1f4394abca191f6993e6c4946
+run_name: legendary-skink-129
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818720831
+status: 3
+tags: []
+user_id: jigyasaraghav

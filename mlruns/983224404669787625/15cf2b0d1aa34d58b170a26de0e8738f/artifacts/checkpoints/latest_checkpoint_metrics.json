@@ -1,0 +1,12 @@
+{
+  "close_output_loss": 12059997.0,
+  "direction_output_accuracy": 0.5130718946456909,
+  "direction_output_loss": 0.6929420828819275,
+  "loss": 12065730.0,
+  "val_close_output_loss": 14793680.0,
+  "val_direction_output_accuracy": 0.4521739184856415,
+  "val_direction_output_loss": 0.6982433199882507,
+  "val_loss": 15271072.0,
+  "epoch": 29,
+  "global_step": 870
+}

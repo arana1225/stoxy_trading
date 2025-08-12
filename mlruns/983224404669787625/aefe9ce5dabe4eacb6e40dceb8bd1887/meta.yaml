@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/aefe9ce5dabe4eacb6e40dceb8bd1887/artifacts
+end_time: 1753818619972
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: aefe9ce5dabe4eacb6e40dceb8bd1887
+run_name: amazing-fish-685
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818618628
+status: 3
+tags: []
+user_id: jigyasaraghav

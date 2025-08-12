@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/3dc40454b61e41af8187fef904a36062/artifacts
+end_time: 1753818617295
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 3dc40454b61e41af8187fef904a36062
+run_name: omniscient-snail-318
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818615946
+status: 3
+tags: []
+user_id: jigyasaraghav

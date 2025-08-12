@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/25b978639da745ca8c080a401f7320a0/artifacts
+end_time: 1753818654795
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 25b978639da745ca8c080a401f7320a0
+run_name: enchanting-stag-129
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818653454
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/eaf44e6f77f2407f81156f4902c93707/artifacts
+end_time: 1753818597115
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: eaf44e6f77f2407f81156f4902c93707
+run_name: funny-ox-300
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818595309
+status: 3
+tags: []
+user_id: jigyasaraghav

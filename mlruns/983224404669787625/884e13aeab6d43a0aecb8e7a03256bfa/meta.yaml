@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/884e13aeab6d43a0aecb8e7a03256bfa/artifacts
+end_time: 1753818615932
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 884e13aeab6d43a0aecb8e7a03256bfa
+run_name: silent-squirrel-760
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818614637
+status: 3
+tags: []
+user_id: jigyasaraghav

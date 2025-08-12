@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/408d7172f57643fd9d3bb37bb6323fe7/artifacts
+end_time: 1753818646768
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 408d7172f57643fd9d3bb37bb6323fe7
+run_name: bright-hen-186
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818645428
+status: 3
+tags: []
+user_id: jigyasaraghav

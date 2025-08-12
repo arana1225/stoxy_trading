@@ -1,0 +1,45 @@
+artifact_path: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/models/m-6d53aee18e7c4469a481305a45d9d2cb/artifacts
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.9.6
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.sklearn.XGBClassifier
+    model_format: xgb
+    xgb_version: 2.1.4
+is_signature_from_type_hint: false
+mlflow_version: 3.1.0
+model_id: m-6d53aee18e7c4469a481305a45d9d2cb
+model_size_bytes: 78690
+model_uuid: m-6d53aee18e7c4469a481305a45d9d2cb
+prompts: null
+run_id: 56a055fc9f924824a9410dde786f7bb5
+signature:
+  inputs: '[{"type": "double", "name": "open", "required": true}, {"type": "double",
+    "name": "high", "required": true}, {"type": "double", "name": "low", "required":
+    true}, {"type": "long", "name": "volume", "required": true}, {"type": "long",
+    "name": "Ticker", "required": true}, {"type": "double", "name": "RSI", "required":
+    true}, {"type": "double", "name": "MACD", "required": true}, {"type": "double",
+    "name": "MACD_signal", "required": true}, {"type": "double", "name": "ATR", "required":
+    true}, {"type": "double", "name": "BB_upper", "required": true}, {"type": "double",
+    "name": "BB_middle", "required": true}, {"type": "double", "name": "BB_lower",
+    "required": true}, {"type": "double", "name": "STOCH_K", "required": true}, {"type":
+    "double", "name": "STOCH_D", "required": true}, {"type": "double", "name": "CCI",
+    "required": true}, {"type": "double", "name": "MFI", "required": true}, {"type":
+    "double", "name": "OBV", "required": true}, {"type": "double", "name": "ma_3",
+    "required": true}, {"type": "double", "name": "ma_5", "required": true}, {"type":
+    "double", "name": "ma_10", "required": true}, {"type": "double", "name": "volatility",
+    "required": true}, {"type": "double", "name": "zscore_close", "required": true},
+    {"type": "double", "name": "momentum", "required": true}, {"type": "double", "name":
+    "high_low_spread", "required": true}, {"type": "double", "name": "close_return",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-07-29 18:21:13.011615'

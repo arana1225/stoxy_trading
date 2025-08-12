@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/7e829b1ee6484a87bc7d182e6657803a/artifacts
+end_time: 1753818627942
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 7e829b1ee6484a87bc7d182e6657803a
+run_name: unequaled-pig-240
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818626598
+status: 3
+tags: []
+user_id: jigyasaraghav

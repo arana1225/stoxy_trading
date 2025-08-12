@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/f70a077986ca4e16b67954a13e161ece/artifacts
+end_time: 1753818692354
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: f70a077986ca4e16b67954a13e161ece
+run_name: nebulous-robin-233
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818690995
+status: 3
+tags: []
+user_id: jigyasaraghav

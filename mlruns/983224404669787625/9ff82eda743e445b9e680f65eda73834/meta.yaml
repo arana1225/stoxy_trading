@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/9ff82eda743e445b9e680f65eda73834/artifacts
+end_time: 1753818666939
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 9ff82eda743e445b9e680f65eda73834
+run_name: painted-shad-42
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818665664
+status: 3
+tags: []
+user_id: jigyasaraghav

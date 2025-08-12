@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/05fa1f7848c64cd98c798219c199f07f/artifacts
+end_time: 1753818705671
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 05fa1f7848c64cd98c798219c199f07f
+run_name: unequaled-foal-690
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818704322
+status: 3
+tags: []
+user_id: jigyasaraghav

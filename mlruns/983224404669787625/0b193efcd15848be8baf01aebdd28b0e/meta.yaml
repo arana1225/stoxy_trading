@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/0b193efcd15848be8baf01aebdd28b0e/artifacts
+end_time: 1753818674952
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 0b193efcd15848be8baf01aebdd28b0e
+run_name: grandiose-yak-968
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818673681
+status: 3
+tags: []
+user_id: jigyasaraghav

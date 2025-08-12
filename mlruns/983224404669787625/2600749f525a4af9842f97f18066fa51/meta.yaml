@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/2600749f525a4af9842f97f18066fa51/artifacts
+end_time: 1753818694979
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 2600749f525a4af9842f97f18066fa51
+run_name: delightful-perch-731
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818693634
+status: 3
+tags: []
+user_id: jigyasaraghav

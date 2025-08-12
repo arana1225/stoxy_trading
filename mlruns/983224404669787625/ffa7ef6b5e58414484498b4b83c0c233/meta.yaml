@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/ffa7ef6b5e58414484498b4b83c0c233/artifacts
+end_time: 1753971020392
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: ffa7ef6b5e58414484498b4b83c0c233
+run_name: nebulous-hen-989
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753971019046
+status: 3
+tags: []
+user_id: jigyasaraghav

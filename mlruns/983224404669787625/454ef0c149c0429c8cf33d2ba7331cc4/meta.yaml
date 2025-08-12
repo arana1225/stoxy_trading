@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/454ef0c149c0429c8cf33d2ba7331cc4/artifacts
+end_time: 1753818697678
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 454ef0c149c0429c8cf33d2ba7331cc4
+run_name: welcoming-stork-117
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818696329
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/07ffdf920d78457c8e1554d727e6fa76/artifacts
+end_time: 1753818631938
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 07ffdf920d78457c8e1554d727e6fa76
+run_name: persistent-sheep-981
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818630656
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/8764701404b54d19a0d1bc50b31829cf/artifacts
+end_time: 1753818673648
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 8764701404b54d19a0d1bc50b31829cf
+run_name: sassy-asp-171
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818672319
+status: 3
+tags: []
+user_id: jigyasaraghav

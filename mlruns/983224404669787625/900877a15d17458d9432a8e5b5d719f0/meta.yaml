@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/900877a15d17458d9432a8e5b5d719f0/artifacts
+end_time: 1753812700888
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 900877a15d17458d9432a8e5b5d719f0
+run_name: brawny-perch-73
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753812699543
+status: 3
+tags: []
+user_id: jigyasaraghav

@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/c3a969871ffb42bdb0e75d99730204b5/artifacts
+end_time: 1753818634574
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: c3a969871ffb42bdb0e75d99730204b5
+run_name: entertaining-cod-670
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818633331
+status: 3
+tags: []
+user_id: jigyasaraghav

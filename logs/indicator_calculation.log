@@ -1,0 +1,250 @@
+2025-05-27 18:08:24,932 - ERROR - SBIN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,933 - ERROR - AXISBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,933 - ERROR - TCS: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,934 - ERROR - INFY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,934 - ERROR - ICICIBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,935 - ERROR - LT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,936 - ERROR - HDFCBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,936 - ERROR - ITC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,937 - ERROR - KOTAKBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,938 - ERROR - RELIANCE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,940 - ERROR - HINDUNILVR: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,944 - ERROR - BAJFINANCE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,946 - ERROR - BHARTIARTL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,947 - ERROR - HCLTECH: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,948 - ERROR - MARUTI: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,948 - ERROR - TITAN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,949 - ERROR - SUNPHARMA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,950 - ERROR - ASIANPAINT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,953 - ERROR - ULTRACEMCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,953 - ERROR - POWERGRID: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,954 - ERROR - ONGC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,957 - ERROR - NTPC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,958 - ERROR - BAJAJFINSV: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,959 - ERROR - TATASTEEL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,963 - ERROR - M&M: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,964 - ERROR - NESTLEIND: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,964 - ERROR - ADANIGREEN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,965 - ERROR - DIVISLAB: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,965 - ERROR - JSWSTEEL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,966 - ERROR - WIPRO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,967 - ERROR - EICHERMOT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,969 - ERROR - TECHM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,970 - ERROR - BRITANNIA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,972 - ERROR - GRASIM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,972 - ERROR - COALINDIA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,974 - ERROR - HDFCLIFE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,975 - ERROR - INDUSINDBK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,977 - ERROR - HEROMOTOCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,978 - ERROR - SBILIFE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,979 - ERROR - DRREDDY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,981 - ERROR - CIPLA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,981 - ERROR - BAJAJ_AUTO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,982 - ERROR - APOLLOHOSP: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,982 - ERROR - UPL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,983 - ERROR - SHREECEM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,984 - ERROR - BPCL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,984 - ERROR - HINDALCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,985 - ERROR - BANKNIFTY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,986 - ERROR - NIFTY50: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:08:24,987 - ERROR - DLF: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,245 - ERROR - ICICIBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,245 - ERROR - HDFCBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,246 - ERROR - SBIN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,248 - ERROR - ITC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,248 - ERROR - LT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,249 - ERROR - AXISBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,250 - ERROR - RELIANCE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,251 - ERROR - INFY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,251 - ERROR - TCS: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,252 - ERROR - KOTAKBANK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,256 - ERROR - BAJFINANCE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,257 - ERROR - HCLTECH: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,259 - ERROR - ASIANPAINT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,259 - ERROR - MARUTI: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,260 - ERROR - HINDUNILVR: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,261 - ERROR - ONGC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,261 - ERROR - BHARTIARTL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,262 - ERROR - SUNPHARMA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,264 - ERROR - TITAN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,265 - ERROR - POWERGRID: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,265 - ERROR - ULTRACEMCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,267 - ERROR - NTPC: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,269 - ERROR - BAJAJFINSV: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,272 - ERROR - NESTLEIND: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,273 - ERROR - M&M: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,273 - ERROR - ADANIGREEN: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,274 - ERROR - WIPRO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,275 - ERROR - TATASTEEL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,275 - ERROR - EICHERMOT: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,277 - ERROR - JSWSTEEL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,278 - ERROR - DIVISLAB: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,278 - ERROR - BRITANNIA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,280 - ERROR - CIPLA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,281 - ERROR - TECHM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,283 - ERROR - HDFCLIFE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,284 - ERROR - INDUSINDBK: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,284 - ERROR - COALINDIA: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,287 - ERROR - SBILIFE: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,290 - ERROR - HEROMOTOCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,290 - ERROR - APOLLOHOSP: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,291 - ERROR - DRREDDY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,291 - ERROR - SHREECEM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,292 - ERROR - BPCL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,292 - ERROR - GRASIM: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,293 - ERROR - BAJAJ_AUTO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,294 - ERROR - HINDALCO: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,295 - ERROR - UPL: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,296 - ERROR - DLF: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,296 - ERROR - BANKNIFTY: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:10:35,297 - ERROR - NIFTY50: Error calculating indicators: Argument 'real' has incorrect type (expected numpy.ndarray, got DataFrame)
+2025-05-27 18:33:41,461 - ERROR - TCS: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,462 - ERROR - KOTAKBANK: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,463 - ERROR - ICICIBANK: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,463 - ERROR - SBIN: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,464 - ERROR - LT: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,464 - ERROR - ITC: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,465 - ERROR - HDFCBANK: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,465 - ERROR - AXISBANK: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,466 - ERROR - RELIANCE: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,466 - ERROR - INFY: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,470 - ERROR - TITAN: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,471 - ERROR - ASIANPAINT: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,472 - ERROR - BHARTIARTL: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,472 - ERROR - HINDUNILVR: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,472 - ERROR - BAJFINANCE: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,473 - ERROR - HCLTECH: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,475 - ERROR - MARUTI: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,475 - ERROR - ONGC: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,476 - ERROR - SUNPHARMA: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,476 - ERROR - POWERGRID: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,480 - ERROR - BAJAJFINSV: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,480 - ERROR - NTPC: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,481 - ERROR - ULTRACEMCO: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,482 - ERROR - TATASTEEL: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,484 - ERROR - WIPRO: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,485 - ERROR - M&M: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,485 - ERROR - NESTLEIND: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,486 - ERROR - DIVISLAB: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,487 - ERROR - JSWSTEEL: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,487 - ERROR - ADANIGREEN: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,488 - ERROR - BRITANNIA: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,490 - ERROR - EICHERMOT: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,493 - ERROR - COALINDIA: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,494 - ERROR - CIPLA: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,494 - ERROR - TECHM: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,495 - ERROR - HDFCLIFE: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,495 - ERROR - DRREDDY: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,496 - ERROR - GRASIM: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,497 - ERROR - INDUSINDBK: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,497 - ERROR - SBILIFE: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,497 - ERROR - HEROMOTOCO: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,501 - ERROR - BAJAJ_AUTO: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,502 - ERROR - SHREECEM: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,502 - ERROR - UPL: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,503 - ERROR - BPCL: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,504 - ERROR - BANKNIFTY: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,505 - ERROR - APOLLOHOSP: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,505 - ERROR - DLF: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,505 - ERROR - HINDALCO: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:33:41,506 - ERROR - NIFTY50: Error calculating indicators: input array has wrong dimensions
+2025-05-27 18:45:09,242 - ERROR - LT: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,244 - ERROR - ITC: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,244 - ERROR - TCS: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,244 - ERROR - KOTAKBANK: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,245 - ERROR - SBIN: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,245 - ERROR - RELIANCE: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,245 - ERROR - AXISBANK: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,246 - ERROR - ICICIBANK: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,247 - ERROR - INFY: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,248 - ERROR - HDFCBANK: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,253 - ERROR - BHARTIARTL: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,254 - ERROR - BAJFINANCE: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,256 - ERROR - HINDUNILVR: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,257 - ERROR - HCLTECH: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,258 - ERROR - SUNPHARMA: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,258 - ERROR - ONGC: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,260 - ERROR - ASIANPAINT: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,261 - ERROR - TITAN: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,261 - ERROR - MARUTI: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,263 - ERROR - ULTRACEMCO: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,264 - ERROR - NTPC: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,264 - ERROR - POWERGRID: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,266 - ERROR - BAJAJFINSV: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,267 - ERROR - NESTLEIND: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,268 - ERROR - WIPRO: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,271 - ERROR - TATASTEEL: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,271 - ERROR - ADANIGREEN: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,274 - ERROR - M&M: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,275 - ERROR - JSWSTEEL: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,276 - ERROR - EICHERMOT: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,276 - ERROR - DIVISLAB: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,278 - ERROR - BRITANNIA: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,278 - ERROR - GRASIM: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,280 - ERROR - TECHM: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,283 - ERROR - COALINDIA: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,283 - ERROR - INDUSINDBK: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,285 - ERROR - HDFCLIFE: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,286 - ERROR - HEROMOTOCO: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,286 - ERROR - CIPLA: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,287 - ERROR - SBILIFE: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,288 - ERROR - DRREDDY: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,290 - ERROR - SHREECEM: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,291 - ERROR - BAJAJ_AUTO: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,293 - ERROR - UPL: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,293 - ERROR - APOLLOHOSP: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,294 - ERROR - HINDALCO: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,295 - ERROR - BANKNIFTY: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,296 - ERROR - BPCL: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,296 - ERROR - DLF: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 18:45:09,296 - ERROR - NIFTY50: Error calculating indicators: arg must be a list, tuple, 1-d array, or Series
+2025-05-27 19:04:47,149 - INFO - KOTAKBANK: Indicators calculated and saved to ../data/ohlcv_with_indicators/KOTAKBANK_ohlcv.parquet
+2025-05-27 19:04:47,150 - INFO - INFY: Indicators calculated and saved to ../data/ohlcv_with_indicators/INFY_ohlcv.parquet
+2025-05-27 19:04:47,150 - INFO - AXISBANK: Indicators calculated and saved to ../data/ohlcv_with_indicators/AXISBANK_ohlcv.parquet
+2025-05-27 19:04:47,151 - INFO - LT: Indicators calculated and saved to ../data/ohlcv_with_indicators/LT_ohlcv.parquet
+2025-05-27 19:04:47,152 - INFO - SBIN: Indicators calculated and saved to ../data/ohlcv_with_indicators/SBIN_ohlcv.parquet
+2025-05-27 19:04:47,152 - INFO - ITC: Indicators calculated and saved to ../data/ohlcv_with_indicators/ITC_ohlcv.parquet
+2025-05-27 19:04:47,153 - INFO - HDFCBANK: Indicators calculated and saved to ../data/ohlcv_with_indicators/HDFCBANK_ohlcv.parquet
+2025-05-27 19:04:47,153 - INFO - RELIANCE: Indicators calculated and saved to ../data/ohlcv_with_indicators/RELIANCE_ohlcv.parquet
+2025-05-27 19:04:47,153 - INFO - TCS: Indicators calculated and saved to ../data/ohlcv_with_indicators/TCS_ohlcv.parquet
+2025-05-27 19:04:47,154 - INFO - ICICIBANK: Indicators calculated and saved to ../data/ohlcv_with_indicators/ICICIBANK_ohlcv.parquet
+2025-05-27 19:04:47,197 - INFO - MARUTI: Indicators calculated and saved to ../data/ohlcv_with_indicators/MARUTI_ohlcv.parquet
+2025-05-27 19:04:47,199 - INFO - HINDUNILVR: Indicators calculated and saved to ../data/ohlcv_with_indicators/HINDUNILVR_ohlcv.parquet
+2025-05-27 19:04:47,201 - INFO - BAJFINANCE: Indicators calculated and saved to ../data/ohlcv_with_indicators/BAJFINANCE_ohlcv.parquet
+2025-05-27 19:04:47,201 - INFO - TITAN: Indicators calculated and saved to ../data/ohlcv_with_indicators/TITAN_ohlcv.parquet
+2025-05-27 19:04:47,205 - INFO - POWERGRID: Indicators calculated and saved to ../data/ohlcv_with_indicators/POWERGRID_ohlcv.parquet
+2025-05-27 19:04:47,209 - INFO - HCLTECH: Indicators calculated and saved to ../data/ohlcv_with_indicators/HCLTECH_ohlcv.parquet
+2025-05-27 19:04:47,216 - INFO - BHARTIARTL: Indicators calculated and saved to ../data/ohlcv_with_indicators/BHARTIARTL_ohlcv.parquet
+2025-05-27 19:04:47,216 - INFO - ASIANPAINT: Indicators calculated and saved to ../data/ohlcv_with_indicators/ASIANPAINT_ohlcv.parquet
+2025-05-27 19:04:47,223 - INFO - SUNPHARMA: Indicators calculated and saved to ../data/ohlcv_with_indicators/SUNPHARMA_ohlcv.parquet
+2025-05-27 19:04:47,234 - INFO - ONGC: Indicators calculated and saved to ../data/ohlcv_with_indicators/ONGC_ohlcv.parquet
+2025-05-27 19:04:47,246 - INFO - NTPC: Indicators calculated and saved to ../data/ohlcv_with_indicators/NTPC_ohlcv.parquet
+2025-05-27 19:04:47,247 - INFO - ULTRACEMCO: Indicators calculated and saved to ../data/ohlcv_with_indicators/ULTRACEMCO_ohlcv.parquet
+2025-05-27 19:04:47,251 - INFO - WIPRO: Indicators calculated and saved to ../data/ohlcv_with_indicators/WIPRO_ohlcv.parquet
+2025-05-27 19:04:47,258 - INFO - BAJAJFINSV: Indicators calculated and saved to ../data/ohlcv_with_indicators/BAJAJFINSV_ohlcv.parquet
+2025-05-27 19:04:47,258 - INFO - TATASTEEL: Indicators calculated and saved to ../data/ohlcv_with_indicators/TATASTEEL_ohlcv.parquet
+2025-05-27 19:04:47,258 - INFO - ADANIGREEN: Indicators calculated and saved to ../data/ohlcv_with_indicators/ADANIGREEN_ohlcv.parquet
+2025-05-27 19:04:47,260 - INFO - NESTLEIND: Indicators calculated and saved to ../data/ohlcv_with_indicators/NESTLEIND_ohlcv.parquet
+2025-05-27 19:04:47,261 - INFO - DIVISLAB: Indicators calculated and saved to ../data/ohlcv_with_indicators/DIVISLAB_ohlcv.parquet
+2025-05-27 19:04:47,267 - INFO - JSWSTEEL: Indicators calculated and saved to ../data/ohlcv_with_indicators/JSWSTEEL_ohlcv.parquet
+2025-05-27 19:04:47,269 - INFO - M&M: Indicators calculated and saved to ../data/ohlcv_with_indicators/M&M_ohlcv.parquet
+2025-05-27 19:04:47,288 - INFO - EICHERMOT: Indicators calculated and saved to ../data/ohlcv_with_indicators/EICHERMOT_ohlcv.parquet
+2025-05-27 19:04:47,300 - INFO - TECHM: Indicators calculated and saved to ../data/ohlcv_with_indicators/TECHM_ohlcv.parquet
+2025-05-27 19:04:47,302 - INFO - INDUSINDBK: Indicators calculated and saved to ../data/ohlcv_with_indicators/INDUSINDBK_ohlcv.parquet
+2025-05-27 19:04:47,302 - INFO - BRITANNIA: Indicators calculated and saved to ../data/ohlcv_with_indicators/BRITANNIA_ohlcv.parquet
+2025-05-27 19:04:47,302 - INFO - GRASIM: Indicators calculated and saved to ../data/ohlcv_with_indicators/GRASIM_ohlcv.parquet
+2025-05-27 19:04:47,304 - INFO - CIPLA: Indicators calculated and saved to ../data/ohlcv_with_indicators/CIPLA_ohlcv.parquet
+2025-05-27 19:04:47,312 - INFO - HDFCLIFE: Indicators calculated and saved to ../data/ohlcv_with_indicators/HDFCLIFE_ohlcv.parquet
+2025-05-27 19:04:47,316 - INFO - COALINDIA: Indicators calculated and saved to ../data/ohlcv_with_indicators/COALINDIA_ohlcv.parquet
+2025-05-27 19:04:47,316 - INFO - DRREDDY: Indicators calculated and saved to ../data/ohlcv_with_indicators/DRREDDY_ohlcv.parquet
+2025-05-27 19:04:47,324 - INFO - HEROMOTOCO: Indicators calculated and saved to ../data/ohlcv_with_indicators/HEROMOTOCO_ohlcv.parquet
+2025-05-27 19:04:47,324 - INFO - SBILIFE: Indicators calculated and saved to ../data/ohlcv_with_indicators/SBILIFE_ohlcv.parquet
+2025-05-27 19:04:47,348 - INFO - BAJAJ_AUTO: Indicators calculated and saved to ../data/ohlcv_with_indicators/BAJAJ_AUTO_ohlcv.parquet
+2025-05-27 19:04:47,348 - INFO - SHREECEM: Indicators calculated and saved to ../data/ohlcv_with_indicators/SHREECEM_ohlcv.parquet
+2025-05-27 19:04:47,348 - INFO - APOLLOHOSP: Indicators calculated and saved to ../data/ohlcv_with_indicators/APOLLOHOSP_ohlcv.parquet
+2025-05-27 19:04:47,349 - INFO - BPCL: Indicators calculated and saved to ../data/ohlcv_with_indicators/BPCL_ohlcv.parquet
+2025-05-27 19:04:47,350 - INFO - NIFTY50: Indicators calculated and saved to ../data/ohlcv_with_indicators/NIFTY50_ohlcv.parquet
+2025-05-27 19:04:47,353 - INFO - DLF: Indicators calculated and saved to ../data/ohlcv_with_indicators/DLF_ohlcv.parquet
+2025-05-27 19:04:47,354 - INFO - HINDALCO: Indicators calculated and saved to ../data/ohlcv_with_indicators/HINDALCO_ohlcv.parquet
+2025-05-27 19:04:47,354 - INFO - BANKNIFTY: Indicators calculated and saved to ../data/ohlcv_with_indicators/BANKNIFTY_ohlcv.parquet
+2025-05-27 19:04:47,354 - INFO - UPL: Indicators calculated and saved to ../data/ohlcv_with_indicators/UPL_ohlcv.parquet

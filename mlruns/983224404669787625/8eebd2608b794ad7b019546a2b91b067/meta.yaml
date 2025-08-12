@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/8eebd2608b794ad7b019546a2b91b067/artifacts
+end_time: 1753818650752
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 8eebd2608b794ad7b019546a2b91b067
+run_name: colorful-doe-330
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818649474
+status: 3
+tags: []
+user_id: jigyasaraghav

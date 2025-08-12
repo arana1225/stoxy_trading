@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/2af0340892c54e1a97f7d58b8a77b804/artifacts
+end_time: 1753818626584
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 2af0340892c54e1a97f7d58b8a77b804
+run_name: exultant-gnat-451
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818625350
+status: 3
+tags: []
+user_id: jigyasaraghav

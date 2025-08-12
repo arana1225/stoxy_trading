@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/fe89e3b46d15496f8cd4acfb89165018/artifacts
+end_time: 1753818633297
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: fe89e3b46d15496f8cd4acfb89165018
+run_name: fun-crow-562
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818631951
+status: 3
+tags: []
+user_id: jigyasaraghav

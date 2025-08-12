@@ -1,0 +1,24 @@
+digest: f0399703
+name: dataset
+profile: '{"num_rows": 241, "num_elements": 6025}'
+schema: '{"mlflow_colspec": [{"type": "double", "name": "open", "required": true},
+  {"type": "double", "name": "high", "required": true}, {"type": "double", "name":
+  "low", "required": true}, {"type": "long", "name": "volume", "required": true},
+  {"type": "long", "name": "Ticker", "required": true}, {"type": "double", "name":
+  "RSI", "required": true}, {"type": "double", "name": "MACD", "required": true},
+  {"type": "double", "name": "MACD_signal", "required": true}, {"type": "double",
+  "name": "ATR", "required": true}, {"type": "double", "name": "BB_upper", "required":
+  true}, {"type": "double", "name": "BB_middle", "required": true}, {"type": "double",
+  "name": "BB_lower", "required": true}, {"type": "double", "name": "STOCH_K", "required":
+  true}, {"type": "double", "name": "STOCH_D", "required": true}, {"type": "double",
+  "name": "CCI", "required": true}, {"type": "double", "name": "MFI", "required":
+  true}, {"type": "double", "name": "OBV", "required": true}, {"type": "double", "name":
+  "ma_3", "required": true}, {"type": "double", "name": "ma_5", "required": true},
+  {"type": "double", "name": "ma_10", "required": true}, {"type": "double", "name":
+  "volatility", "required": true}, {"type": "double", "name": "zscore_close", "required":
+  true}, {"type": "double", "name": "momentum", "required": true}, {"type": "double",
+  "name": "high_low_spread", "required": true}, {"type": "double", "name": "close_return",
+  "required": true}]}'
+source: '{"tags": {"mlflow.user": "jigyasaraghav", "mlflow.source.name": "/Users/jigyasaraghav/Documents/stoxy-model-training/stocks/pipeline_stocks.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "17f71fd2f51be6d671ee73a92119f31ef7bd644f"}}'
+source_type: code

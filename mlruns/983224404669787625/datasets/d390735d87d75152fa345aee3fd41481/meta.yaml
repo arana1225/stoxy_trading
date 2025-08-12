@@ -1,0 +1,16 @@
+digest: 7ce8c840
+name: dataset
+profile: '{"features_shape": [913, 60, 24], "features_size": 1314720, "features_nbytes":
+  10517760, "targets_shape": {"close_output": [913], "direction_output": [913], "multi_day_output":
+  [913, 3]}, "targets_size": {"close_output": 913, "direction_output": 913, "multi_day_output":
+  2739}, "targets_nbytes": {"close_output": 7304, "direction_output": 7304, "multi_day_output":
+  21912}}'
+schema: '{"mlflow_tensorspec": {"features": "[{\"type\": \"tensor\", \"tensor-spec\":
+  {\"dtype\": \"float64\", \"shape\": [-1, 60, 24]}}]", "targets": "[{\"name\": \"close_output\",
+  \"type\": \"tensor\", \"tensor-spec\": {\"dtype\": \"float64\", \"shape\": [-1]}},
+  {\"name\": \"direction_output\", \"type\": \"tensor\", \"tensor-spec\": {\"dtype\":
+  \"int64\", \"shape\": [-1]}}, {\"name\": \"multi_day_output\", \"type\": \"tensor\",
+  \"tensor-spec\": {\"dtype\": \"float64\", \"shape\": [-1, 3]}}]"}}'
+source: '{"tags": {"mlflow.user": "jigyasaraghav", "mlflow.source.name": "/Users/jigyasaraghav/Documents/stoxy-model-training/stocks/pipeline_stocks.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "17f71fd2f51be6d671ee73a92119f31ef7bd644f"}}'
+source_type: code

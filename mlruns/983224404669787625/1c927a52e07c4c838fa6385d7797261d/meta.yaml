@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/1c927a52e07c4c838fa6385d7797261d/artifacts
+end_time: 1753818602451
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 1c927a52e07c4c838fa6385d7797261d
+run_name: redolent-boar-675
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818601173
+status: 3
+tags: []
+user_id: jigyasaraghav

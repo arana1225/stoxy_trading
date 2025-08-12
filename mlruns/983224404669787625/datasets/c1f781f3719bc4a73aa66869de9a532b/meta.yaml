@@ -1,0 +1,9 @@
+digest: bc564bae
+name: dataset
+profile: '{"features_shape": [961, 25], "features_size": 24025, "features_nbytes":
+  96100}'
+schema: '{"mlflow_tensorspec": {"features": "[{\"type\": \"tensor\", \"tensor-spec\":
+  {\"dtype\": \"float32\", \"shape\": [-1, 25]}}]", "targets": null}}'
+source: '{"tags": {"mlflow.user": "jigyasaraghav", "mlflow.source.name": "/Users/jigyasaraghav/Documents/stoxy-model-training/stocks/pipeline_stocks.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "17f71fd2f51be6d671ee73a92119f31ef7bd644f"}}'
+source_type: code

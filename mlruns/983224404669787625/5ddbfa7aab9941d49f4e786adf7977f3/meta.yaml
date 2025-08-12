@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/5ddbfa7aab9941d49f4e786adf7977f3/artifacts
+end_time: 1753812191827
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 5ddbfa7aab9941d49f4e786adf7977f3
+run_name: rogue-panda-593
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753812190479
+status: 3
+tags: []
+user_id: jigyasaraghav

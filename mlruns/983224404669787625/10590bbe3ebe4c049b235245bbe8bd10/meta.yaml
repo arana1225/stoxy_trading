@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/10590bbe3ebe4c049b235245bbe8bd10/artifacts
+end_time: 1753818644083
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 10590bbe3ebe4c049b235245bbe8bd10
+run_name: grandiose-colt-597
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818642745
+status: 3
+tags: []
+user_id: jigyasaraghav

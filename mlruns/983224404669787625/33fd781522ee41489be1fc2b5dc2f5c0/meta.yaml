@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/33fd781522ee41489be1fc2b5dc2f5c0/artifacts
+end_time: 1753818686913
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 33fd781522ee41489be1fc2b5dc2f5c0
+run_name: languid-loon-897
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818685573
+status: 3
+tags: []
+user_id: jigyasaraghav

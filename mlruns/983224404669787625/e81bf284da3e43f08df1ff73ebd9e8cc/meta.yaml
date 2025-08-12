@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/e81bf284da3e43f08df1ff73ebd9e8cc/artifacts
+end_time: 1753818690982
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: e81bf284da3e43f08df1ff73ebd9e8cc
+run_name: placid-mouse-416
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818689744
+status: 3
+tags: []
+user_id: jigyasaraghav

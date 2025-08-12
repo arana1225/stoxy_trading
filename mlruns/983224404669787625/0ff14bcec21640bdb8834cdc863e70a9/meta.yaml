@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/0ff14bcec21640bdb8834cdc863e70a9/artifacts
+end_time: 1753818688218
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 0ff14bcec21640bdb8834cdc863e70a9
+run_name: enchanting-bird-837
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818686947
+status: 3
+tags: []
+user_id: jigyasaraghav

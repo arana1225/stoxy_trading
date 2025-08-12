@@ -1,0 +1,14 @@
+digest: 04ef5986
+name: dataset
+profile: '{"features_shape": [230, 60, 25], "features_size": 345000, "features_nbytes":
+  2760000, "targets_shape": {"close_output": [230], "direction_output": [230]}, "targets_size":
+  {"close_output": 230, "direction_output": 230}, "targets_nbytes": {"close_output":
+  1840, "direction_output": 1840}}'
+schema: '{"mlflow_tensorspec": {"features": "[{\"type\": \"tensor\", \"tensor-spec\":
+  {\"dtype\": \"float64\", \"shape\": [-1, 60, 25]}}]", "targets": "[{\"name\": \"close_output\",
+  \"type\": \"tensor\", \"tensor-spec\": {\"dtype\": \"float64\", \"shape\": [-1]}},
+  {\"name\": \"direction_output\", \"type\": \"tensor\", \"tensor-spec\": {\"dtype\":
+  \"int64\", \"shape\": [-1]}}]"}}'
+source: '{"tags": {"mlflow.user": "jigyasaraghav", "mlflow.source.name": "/Users/jigyasaraghav/Documents/stoxy-model-training/stocks/pipeline_stocks.py",
+  "mlflow.source.type": "LOCAL", "mlflow.source.git.commit": "17f71fd2f51be6d671ee73a92119f31ef7bd644f"}}'
+source_type: code

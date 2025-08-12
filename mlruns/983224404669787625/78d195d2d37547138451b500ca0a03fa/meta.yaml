@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/78d195d2d37547138451b500ca0a03fa/artifacts
+end_time: 1753818652109
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 78d195d2d37547138451b500ca0a03fa
+run_name: able-smelt-573
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818650765
+status: 3
+tags: []
+user_id: jigyasaraghav

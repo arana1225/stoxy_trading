@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/ee41fdeb094b4a52947e156a7ac1a91e/artifacts
+end_time: 1753818635942
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: ee41fdeb094b4a52947e156a7ac1a91e
+run_name: unleashed-penguin-95
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818634587
+status: 3
+tags: []
+user_id: jigyasaraghav

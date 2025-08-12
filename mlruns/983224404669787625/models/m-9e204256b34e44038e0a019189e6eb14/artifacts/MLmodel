@@ -1,0 +1,30 @@
+artifact_path: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/models/m-9e204256b34e44038e0a019189e6eb14/artifacts
+flavors:
+  python_function:
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.tensorflow
+    python_version: 3.9.6
+  tensorflow:
+    code: null
+    data: data
+    keras_version: 2.19.0
+    model_type: keras
+    save_format: tf
+is_signature_from_type_hint: false
+mlflow_version: 3.1.0
+model_id: m-9e204256b34e44038e0a019189e6eb14
+model_size_bytes: 474106
+model_uuid: m-9e204256b34e44038e0a019189e6eb14
+prompts: null
+run_id: 8db4ddabb0204a21abbfaf7f750edba5
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 60,
+    24]}}]'
+  outputs: '[{"type": "array", "items": {"type": "array", "items": {"type": "float"}},
+    "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-07-31 14:27:54.261911'

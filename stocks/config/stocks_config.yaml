@@ -1,0 +1,190 @@
+# ---------------------------------------------------------------------------
+# Stoxy Stocks (Delivery) Pipeline Configuration
+# ---------------------------------------------------------------------------
+
+# 1) Universe of tickers. Leave empty to load all from `config/tickers.csv`,
+#    or explicitly list those you want to pipeline.
+underlyings:
+  # - RELIANCE
+  # - HDFCBANK
+  # - ICICIBANK
+  # - INFY
+  - TCS
+  # - SBIN
+  # - AXISBANK
+  # - KOTAKBANK
+  # - LT
+  # - ITC
+  # - BHARTIARTL
+  # - HINDUNILVR
+  # - BAJFINANCE
+  # - ASIANPAINT
+  # - HCLTECH
+  # - MARUTI
+  # - TITAN
+  # - SUNPHARMA
+  # - ONGC
+  # - POWERGRID
+  # - ULTRACEMCO
+  # - NTPC
+  # - NESTLEIND
+  # - WIPRO
+  # - BAJAJFINSV
+  # - TATASTEEL
+  # - ADANIGREEN
+  # - M&M
+  # - DIVISLAB
+  # - JSWSTEEL
+  # - EICHERMOT
+  # - TECHM
+  # - BRITANNIA
+  # - COALINDIA
+  # - GRASIM
+  # - HDFCLIFE
+  # - INDUSINDBK
+  # - DRREDDY
+  # - CIPLA
+  # - HEROMOTOCO
+  # - SBILIFE
+  # - SHREECEM
+  # - APOLLOHOSP
+  # - UPL
+  # - BPCL
+  # - HINDALCO
+  # - DLF
+
+  # …add more as needed…
+
+# 2) Feature granularity: "aggregated" for OHLCV + mean indicators,
+#    "granular" for per‐strike (if you choose to)
+feature_type: "aggregated"  # or "granular"
+
+# 3) OHLCV fetch interval (EOD for delivery)
+interval: "day"
+
+# Path to tickers.csv if you want a separate file
+tickers_csv: "config/tickers.csv"
+
+# Number of days of history to fetch from Zerodha (default: 5 years)
+history_days: 1825
+
+# 4) Historical date range for raw OHLCV
+date_range:
+  from: "2021-01-01"
+  to:   "2024-06-01"
+
+news:
+  provider: "finnhub"         # default provider, e.g., finnhub, worldbank
+  save_csv: true              # whether to save news as CSV files
+  cache_minutes: 60           # cache news results for X minutes
+
+
+# 5) Base output directory (all subfolders: ohlcv_raw, features, models, backtests)
+output_dir: "stocks/outputs/"
+
+# 6) Columns names in your feature files
+"price_column": "close"
+"date_column": "Date"
+"high_column": "high"
+"low_column": "low"
+"volume_column": "volume"
+"direction_column": "direction"
+"ticker_column": "Ticker"
+
+# 7) Horizons for multi‐day targets (t+1 always implied)
+multi_horizon: [1, 3, 5, 7]
+
+# 8) Train/test split fraction (time‐series split)
+test_split: 0.2
+
+# 9) XGBoost hyperparameters
+xgb_cls_params:
+  objective: "binary:logistic"
+  eval_metric: "logloss"
+  use_label_encoder: False
+xgb_cls_rounds: 50
+
+xgb_reg_params:
+  objective: "reg:squarederror"
+  eval_metric: "rmse"
+  max_depth: 4
+
+# 10) LSTM hyperparameters
+lstm_params:
+  window_length: 60
+  lstm_units: [64, 32]
+  dropout_rate: 0.3
+  learning_rate: 0.0001
+  epochs: 30
+  batch_size: 32
+
+# 11) Intraday‐style hyperparameters (unused here)
+#    sentiment_api: ...
+#    macro_api: ...
+
+# 12) Drift detection (optional)
+drift_window: 50
+drift_threshold: 0.1
+
+# 13) Model filenames (relative to <output_dir>/models/)
+ticker_encoder_file: "ticker_encoder.pkl"
+xgb_models:
+  direction: "xgb_direction_classifier.pkl"
+  close:     "xgb_close_regressor.pkl"
+  multi_t+3: "xgb_multi_t+3.pkl"
+  multi_t+5: "xgb_multi_t+5.pkl"
+  multi_t+7: "xgb_multi_t+7.pkl"
+  High_t+1:  "xgb_High_t+1.pkl"
+  Low_t+1:   "xgb_Low_t+1.pkl"
+
+features:
+  # Minimum rows required per ticker to build features
+  min_rows: 100
+
+  # Moving average windows (in days)
+  ma_windows: [3, 5, 10]
+
+  # Window size for z‐score calculation
+  zscore_window: 20
+
+  # Lookback for momentum feature (price_t – price_t−window)
+  momentum_window: 10
+
+  # Lookback for volatility (rolling std)
+  volatility_window: 10
+
+output_dir: "stocks/outputs"
+features_dir: "stocks/outputs/features"
+
+macro:
+  input_dir: "stocks/outputs/macro"
+  fill_method: "ffill"
+  indicators:
+    GDP: "NY.GDP.MKTP.CD"         # World Bank code: GDP (current US$), India
+    CPI: "FP.CPI.TOTL"            # World Bank code: Consumer Price Index, India
+    UNEMPLOYMENT: "SL.UEM.TOTL.ZS" # World Bank code: Unemployment (% of labor force), India
+  
+
+  
+# for sentiment
+sentiment:
+  enabled:    true
+  model:      text-embedding-ada-002
+  max_workers: 5
+
+
+transformer_params:
+  window_length: 60
+  num_heads: 4
+  key_dim: 16
+  ff_dim: 64
+  dropout_rate: 0.2
+  learning_rate: 0.0001
+  epochs: 30
+  batch_size: 32
+
+#interpretation_params:
+  confidence_threshold: 0.6
+  buy_threshold_percent: 5
+  sell_threshold_percent: -5
+  multi_horizon: [1, 5, 21, 63]

@@ -1,0 +1,6 @@
+destination_id: m-ec550b62f7a742ca8c17e1f00d04e759
+destination_type: MODEL_OUTPUT
+source_id: m-ec550b62f7a742ca8c17e1f00d04e759
+source_type: RUN_OUTPUT
+step: 0
+tags: {}

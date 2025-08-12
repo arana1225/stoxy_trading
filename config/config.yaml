@@ -1,0 +1,20 @@
+api:
+  yahoo_finance_api: "<YAHOO_API_KEY>"
+  finnhub_api: "d0b20m1r01qo0h63e3r0d0b20m1r01qo0h63e3rg"
+  openai_api: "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"
+
+database:
+  project_id: "stoxy-project"
+  bigquery_dataset: "stoxy_data"
+  ohlcv_table: "ohlcv_data"
+  sentiment_table: "sentiment_data"
+
+storage:
+  s3_bucket: "stoxy-models"
+  model_save_path: "./models/"
+
+interval: "day"
+date_column: "Date"
+price_column: "Close"
+
+

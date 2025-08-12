@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/989058b93a0d42dfb84f2aff7b67bd52/artifacts
+end_time: 1753818706990
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 989058b93a0d42dfb84f2aff7b67bd52
+run_name: agreeable-moose-735
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818705705
+status: 3
+tags: []
+user_id: jigyasaraghav

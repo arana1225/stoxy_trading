@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/bd1663beed154a339de8b202072a9923/artifacts
+end_time: 1753818685560
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: bd1663beed154a339de8b202072a9923
+run_name: carefree-lynx-177
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818684316
+status: 3
+tags: []
+user_id: jigyasaraghav

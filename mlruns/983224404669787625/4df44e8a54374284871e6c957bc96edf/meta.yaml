@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/4df44e8a54374284871e6c957bc96edf/artifacts
+end_time: 1753818665631
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 4df44e8a54374284871e6c957bc96edf
+run_name: colorful-moth-437
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818664289
+status: 3
+tags: []
+user_id: jigyasaraghav

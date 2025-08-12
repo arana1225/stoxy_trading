@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/88667028551c4e9cb5f6d98ceb4596c1/artifacts
+end_time: 1754080657943
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 88667028551c4e9cb5f6d98ceb4596c1
+run_name: charming-horse-824
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1754080656613
+status: 3
+tags: []
+user_id: jigyasaraghav

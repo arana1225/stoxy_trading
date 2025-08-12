@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/1bda28777f304d628b3d4758f807d141/artifacts
+end_time: 1753818656105
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 1bda28777f304d628b3d4758f807d141
+run_name: indecisive-cub-631
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818654830
+status: 3
+tags: []
+user_id: jigyasaraghav

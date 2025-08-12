@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/jigyasaraghav/Documents/stoxy-model-training/mlruns/983224404669787625/0d053da4ece54a26ac8396c98eebafaf/artifacts
+end_time: 1753818605150
+entry_point_name: ''
+experiment_id: '983224404669787625'
+lifecycle_stage: active
+run_id: 0d053da4ece54a26ac8396c98eebafaf
+run_name: rogue-colt-77
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1753818603856
+status: 3
+tags: []
+user_id: jigyasaraghav
