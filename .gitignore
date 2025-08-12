@@ -12,3 +12,11 @@ __pycache__/
 *.so
 *.a
 EOF
+
+# Compiled/binary artifacts
+*.o
+*.bin
+
+# OS/editor junk
+.DS_Store
+*.swp
