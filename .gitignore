@@ -1,10 +1,14 @@
+# 1) Ignore common Python artifacts and your venv
+echo ".venv/" >> .gitignore
+cat > .gitignore <<'EOF'
 # Python
 .venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# Big native artifacts
+# Native libs you don't want in git
 *.dylib
 *.so
 *.a
+EOF
