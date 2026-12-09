@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialise database
+        run: |
+          python -m scripts.init_sqlite
+          python -m storage.migrations.runner
+
+      # No secrets configured: the suite must pass offline and unauthenticated.
+      # That is the property being tested — a test needing a live key or the
+      # network is a test that cannot be trusted in review.
+      - name: Run tests
+        env:
+          STOXY_LOCAL_SQLITE: "true"
+          SUPABASE_JWT_SECRET: ""
+        run: pytest -q
+
+      - name: Verify the API boots and reports healthy
+        env:
+          STOXY_LOCAL_SQLITE: "true"
+        run: |
+          uvicorn api.main:app --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 45); do
+            curl -fsS http://127.0.0.1:8000/health/live >/dev/null 2>&1 && break
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/health | tee /dev/stderr | grep -q '"status":"ok"'
+
+      - name: Verify the demo seed works on a clean checkout
+        env:
+          STOXY_LOCAL_SQLITE: "true"
+        run: python -m scripts.seed_demo
+
+  frontend:
+    name: Frontend (typecheck + build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dashboard-ui
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: dashboard-ui/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Production build
+        run: npm run build
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: stoxy-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Container serves a healthy /health
+        run: |
+          docker run -d --name stoxy -p 8000:8000 \
+            -e STOXY_LOCAL_SQLITE=true stoxy-api:ci
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8000/health/live >/dev/null 2>&1 && break
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/health | tee /dev/stderr | grep -q '"status":"ok"'
+          docker logs stoxy
+          docker rm -f stoxy

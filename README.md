@@ -60,8 +60,11 @@ guarantees, not the screens:
 ### Test suite
 
 ```
-1244 passed, 29 skipped, 12 xfailed in 28s
+1249 passed, 29 skipped, 12 xfailed in 24s
 ```
+
+Runs offline with no credentials — that's enforced in CI, which installs no
+secrets. A test that needs a live key or the network is a test you can't trust.
 
 124 test files across 10 layers. The notable tier is `tests/invariants/` — seven
 files pinning properties that must hold across every change:
@@ -106,9 +109,29 @@ cd dashboard-ui && npm install && npm run dev    # http://localhost:3000
 Run the tests:
 
 ```bash
-pytest                       # full suite, offline, ~30s
+pytest                       # full suite, offline, ~25s
 pytest -m invariant          # just the invariant tier
 ```
+
+### Docker
+
+```bash
+docker compose up --build              # API on :8000, SQLite, no credentials
+docker compose --profile full up       # + Postgres (pgvector) + Redis
+```
+
+### Deployment probes
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health/live` | Liveness — dependency-free; failure means "restart me" |
+| `GET /health` | Readiness — **503** when the database is unreachable, so a broken instance leaves the load-balancer rotation |
+
+Both bypass auth so an orchestrator can probe before credentials exist. Every
+field is measured per request; config flags are booleans only, never values.
+
+CI (`.github/workflows/ci.yml`) runs the suite, typechecks and builds the
+frontend, builds the image, and asserts the container reports healthy.
 
 ### Demo mode
 
@@ -167,8 +190,12 @@ unreliable (see `_fundamentals` in `services/digest/symbol_digest.py`).
 **Scaffolding only — not wired into anything meaningful:** `feature_store/`
 (Feast), `intraday/`, `FnO/`.
 
-**Not done:** no production deployment, no load testing, no multi-worker session
-store (broker OAuth CSRF state falls back to an in-process dict without Redis).
+**Deployable, not deployed:** there's a container, a compose stack, CI, and
+readiness/liveness probes, and CI asserts the built image serves a healthy
+`/health`. But this has never run in a production environment — no load
+testing, no horizontal-scale validation, and no observability beyond logs.
+Without Redis, broker OAuth CSRF state falls back to an in-process dict, so
+multi-worker deployments need `REDIS_URL` set.
 
 **Known constraints** are documented inline rather than hidden — e.g.
 `dir_acc_val` in the model registry actually stores *test* accuracy, a naming bug

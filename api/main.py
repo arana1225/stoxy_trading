@@ -38,6 +38,7 @@ from api.routers.mf import router as mf_router
 from api.routers.drift import router as drift_router
 from api.routers.family import router as family_router
 from api.routers.suggestions import router as suggestions_router
+from api.routers.health import router as health_router
 from core.config import load_auth_config
 from services.auth.middleware import SupabaseJWTMiddleware
 
@@ -80,6 +81,7 @@ app.add_middleware(
 # ------------------------------------------------------
 # Routers
 # ------------------------------------------------------
+app.include_router(health_router)
 app.include_router(predict_router)
 app.include_router(suggestions_router)
 app.include_router(top_picks_router)

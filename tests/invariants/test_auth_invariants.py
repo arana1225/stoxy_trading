@@ -201,6 +201,9 @@ class TestINVAUTH004_UnprotectedPaths:
         expected = {
             "/",
             "/health",
+            # Liveness probe for orchestrators — must answer before any
+            # credential exists. Carries no user data (see api/routers/health.py).
+            "/health/live",
             "/suggestions",
             "/broker/zerodha/callback",
             "/broker/upstox/callback",

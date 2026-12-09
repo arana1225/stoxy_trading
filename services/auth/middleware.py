@@ -38,6 +38,8 @@ _UNPROTECTED_PREFIXES = (
 _UNPROTECTED_EXACT = {
     "/",
     "/health",
+    # Liveness probe — must answer before any credential is configured.
+    "/health/live",
     # Public marketing home — news-driven 'Try Asking' suggestions, no user data.
     "/suggestions",
     # OAuth callbacks are browser redirects from brokers — no JWT header present.

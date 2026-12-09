@@ -1,0 +1,64 @@
+# Stoxy — local stack
+#
+#   docker compose up --build        API only, SQLite, no credentials
+#   docker compose --profile full up Postgres (pgvector) + Redis as well
+#
+# The default profile is the zero-config path: SQLite, no external services.
+# The `full` profile adds what the optional features need — pgvector for
+# document retrieval, Redis for multi-worker broker OAuth state.
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Bundled SQLite: no database server required.
+      STOXY_LOCAL_SQLITE: "true"
+      # Blank secret -> local dev user, matching scripts/seed_demo.py.
+      SUPABASE_JWT_SECRET: ""
+      STOXY_BETA_OPEN: "true"
+    env_file:
+      # Optional: real keys if you have them. Nothing here is required.
+      - path: .env
+        required: false
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 3
+
+  # ---------------------------------------------------------------------
+  # Optional services — `--profile full`
+  # ---------------------------------------------------------------------
+  postgres:
+    profiles: ["full"]
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: stoxy
+      POSTGRES_PASSWORD: stoxy_local_dev
+      POSTGRES_DB: stoxy
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stoxy -d stoxy"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    profiles: ["full"]
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
