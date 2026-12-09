@@ -60,13 +60,13 @@ guarantees, not the screens:
 ### Test suite
 
 ```
-1274 passed, 16 skipped, 12 xfailed in 111s
+1261 passed, 29 skipped, 12 xfailed in 27s
 ```
 
 Runs offline with no credentials — that's enforced in CI, which installs no
 secrets. A test that needs a live key or the network is a test you can't trust.
 
-127 test files across 10 layers. The notable tier is `tests/invariants/` — seven
+126 test files across 10 layers. The notable tier is `tests/invariants/` — seven
 files pinning properties that must hold across every change:
 
 | File | Guarantees |
