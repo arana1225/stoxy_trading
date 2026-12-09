@@ -15,7 +15,7 @@ say **"I don't know"** rather than guess.
                       └──────────────┬───────────────┘
                                      │ REST (JWT)
                       ┌──────────────▼───────────────┐
-                      │   FastAPI · 102 routes       │
+                      │   FastAPI · 115 routes       │
                       │   Supabase JWT middleware    │
                       └──────────────┬───────────────┘
                                      │
@@ -60,13 +60,13 @@ guarantees, not the screens:
 ### Test suite
 
 ```
-1249 passed, 29 skipped, 12 xfailed in 24s
+1274 passed, 16 skipped, 12 xfailed in 111s
 ```
 
 Runs offline with no credentials — that's enforced in CI, which installs no
 secrets. A test that needs a live key or the network is a test you can't trust.
 
-124 test files across 10 layers. The notable tier is `tests/invariants/` — seven
+127 test files across 10 layers. The notable tier is `tests/invariants/` — seven
 files pinning properties that must hold across every change:
 
 | File | Guarantees |
@@ -130,8 +130,44 @@ docker compose --profile full up       # + Postgres (pgvector) + Redis
 Both bypass auth so an orchestrator can probe before credentials exist. Every
 field is measured per request; config flags are booleans only, never values.
 
+### Observability
+
+Every request gets a correlation id, returned as `X-Request-Id` and attached to
+every log record emitted while handling it — so a report like "chat failed at
+14:30" maps to the exact lines that explain it.
+
+```
+2026-12-09 08:40:38 INFO [stoxy.access] rid=b7138beb GET /portfolio/holdings status=200 duration_ms=60.2
+```
+
+`GET /metrics/runtime` serves per-route request counts, 5xx counts, and
+p50/p95/max latency. Keys are route *templates* (`GET /digest/{symbol}`), so
+user-supplied values never become metric keys and a scanner hitting random URLs
+can't explode cardinality. It's per-process and in-memory — stated in the
+payload itself rather than implied.
+
+### Load testing
+
+```bash
+python -m scripts.loadtest --path /portfolio/holdings -c 20 -n 300
+```
+
+Stdlib-only, with `--max-error-rate` / `--max-p95-ms` thresholds so it gates CI
+rather than just printing numbers. Measured locally against SQLite:
+
+| Endpoint | Concurrency | Throughput | p50 | p95 | Errors |
+|---|---|---|---|---|---|
+| `/health` | 20 | 1954 req/s | 7.7 ms | 41 ms | 0 |
+| `/portfolio/holdings` | 20 | 258 req/s | 64 ms | 143 ms | 0 |
+| `/portfolio/health` | 10 | 19.6 req/s | 451 ms | 830 ms | 0 |
+
+Portfolio Health is the clear bottleneck — it recomputes risk decomposition per
+request with no caching. Single instance over loopback; this does not model real
+user concurrency, network latency, or Postgres under production volumes.
+
 CI (`.github/workflows/ci.yml`) runs the suite, typechecks and builds the
-frontend, builds the image, and asserts the container reports healthy.
+frontend, builds the image, asserts the container reports healthy, and runs the
+load test under concurrency.
 
 ### Demo mode
 
@@ -190,12 +226,17 @@ unreliable (see `_fundamentals` in `services/digest/symbol_digest.py`).
 **Scaffolding only — not wired into anything meaningful:** `feature_store/`
 (Feast), `intraday/`, `FnO/`.
 
-**Deployable, not deployed:** there's a container, a compose stack, CI, and
-readiness/liveness probes, and CI asserts the built image serves a healthy
-`/health`. But this has never run in a production environment — no load
-testing, no horizontal-scale validation, and no observability beyond logs.
-Without Redis, broker OAuth CSRF state falls back to an in-process dict, so
-multi-worker deployments need `REDIS_URL` set.
+**Deployable, not deployed:** container, compose stack, CI, readiness/liveness
+probes, request-correlated logging, runtime metrics, and a load test that gates
+CI. It has still never run in a production environment: no horizontal-scale
+validation, no external APM/tracing backend, and the metrics are per-process
+(behind multiple workers each has its own view). Without Redis, broker OAuth
+CSRF state falls back to an in-process dict, so multi-worker deployments need
+`REDIS_URL` set.
+
+The container's non-root user, file ownership, and `.dockerignore` secret
+exclusions are verified by actual Docker builds; the full image build (apt +
+pip layers) is exercised by CI rather than locally.
 
 **Known constraints** are documented inline rather than hidden — e.g.
 `dir_acc_val` in the model registry actually stores *test* accuracy, a naming bug

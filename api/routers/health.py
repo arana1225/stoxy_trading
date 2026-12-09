@@ -94,3 +94,20 @@ def liveness() -> Dict[str, str]:
     and restarting never fixes an unreachable database. Readiness owns that.
     """
     return {"status": "alive"}
+
+
+@router.get("/metrics/runtime")
+def runtime_metrics() -> Dict[str, Any]:
+    """Per-process request counters and latency percentiles.
+
+    Operational counterpart to /metrics/* (which serves ML model metrics).
+    Authenticated like any other route — request volumes and error rates are
+    operational detail, not public information.
+
+    Keys are route TEMPLATES ("GET /digest/{symbol}"), so no user-supplied
+    value appears here. See services/observability/metrics.py for the
+    per-process / in-memory caveats.
+    """
+    from services.observability import snapshot
+
+    return snapshot()

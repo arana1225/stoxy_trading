@@ -61,6 +61,26 @@ jobs:
           STOXY_LOCAL_SQLITE: "true"
         run: python -m scripts.seed_demo
 
+      # Catches a concurrency regression (deadlock, blocking call on the event
+      # loop, N+1 under parallel reads) that a serial test suite cannot see.
+      # Thresholds are deliberately loose — this guards against collapse, not
+      # small latency drift on noisy shared runners.
+      - name: Load test under concurrency
+        env:
+          STOXY_LOCAL_SQLITE: "true"
+          SUPABASE_JWT_SECRET: ""
+        run: |
+          uvicorn api.main:app --host 127.0.0.1 --port 8000 &
+          for i in $(seq 1 45); do
+            curl -fsS http://127.0.0.1:8000/health/live >/dev/null 2>&1 && break
+            sleep 1
+          done
+          python -m scripts.loadtest --url http://127.0.0.1:8000 \
+            --path /health --concurrency 20 --requests 400 --max-error-rate 0
+          python -m scripts.loadtest --url http://127.0.0.1:8000 \
+            --path /portfolio/holdings --concurrency 20 --requests 200 \
+            --max-error-rate 0 --max-p95-ms 2000
+
   frontend:
     name: Frontend (typecheck + build)
     runs-on: ubuntu-latest

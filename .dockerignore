@@ -1,0 +1,77 @@
+# Build context exclusions.
+#
+# Critical: the Dockerfile does `COPY . .`, so anything reachable here is baked
+# into an image layer. Secrets must never be — layers are extractable from any
+# published image, and `docker history` survives a later delete.
+
+# ---- Secrets (never into an image) ----
+.env
+.env.*
+!.env.example
+**/.env.local
+*.pem
+*.key
+**/token_vault*.json
+
+# ---- Virtualenvs (wrong platform anyway, and gigabytes) ----
+venv/
+venv*/
+.venv/
+.venv*/
+env/
+
+# ---- Node ----
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+
+# ---- Generated ML data & artifacts ----
+data/
+output/
+outputs/
+stocks/outputs/
+mlruns/
+macro_cache/
+artifacts/
+*.parquet
+*.pkl
+*.joblib
+# Keep the fixtures the test suite needs
+!tests/fixtures/**
+
+# ---- Databases & logs ----
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+logs/
+*.log
+
+# ---- VCS / caches / tooling ----
+.git/
+.github/
+.gitignore
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# ---- Editor / OS ----
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ---- Docs & local scratch (not needed at runtime) ----
+docs/
+notebooks/
+patches/
+*.patch
+*.bak
+tmp/
