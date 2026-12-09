@@ -1,0 +1,542 @@
+# Manual Corporate Events Override
+# ----------------------------------
+# Authoritative list of M&A, mergers, demergers, amalgamations, and
+# major restructuring events for NSE NIFTY50 stocks.
+#
+# These events are NOT captured by yfinance, NSE dividend/split feeds,
+# or BSE filings — they require manual curation.
+#
+# Fields:
+#   ticker        NSE symbol (must match underlyings in stocks_config.yaml)
+#   date          Effective date (when the event legally took effect on NSE)
+#                 NOT the announcement date. Use the record/effective date.
+#   event_type    merger | demerger | amalgamation | acquisition | restructuring
+#   counterparty  The other entity (absorbed into or separated from)
+#   is_acquirer   true if this ticker is the surviving/acquiring entity
+#   notes         Brief description for audit trail
+#
+# How to add new events:
+#   1. Find the NCLT/SEBI effective date (not announcement date).
+#   2. Set is_acquirer=true if this stock ABSORBED the counterparty.
+#   3. Set is_acquirer=false if this stock WAS ABSORBED or demerged FROM.
+#   4. Re-run: python -m stocks.data_ingestion.fetch_ma_events
+#   5. Re-run: python -m stocks.features.build_corp_actions_features
+#
+# Last updated: 2026-05-12
+
+ma_events:
+
+  # ─── Banking & Finance ───────────────────────────────────────────────────
+
+  - ticker: HDFCBANK
+    date: "2023-07-01"
+    event_type: amalgamation
+    counterparty: "HDFC Ltd"
+    is_acquirer: true
+    notes: >
+      HDFC Ltd (parent mortgage company) merged into HDFCBANK effective 1-Jul-2023
+      per NCLT order. Swap ratio: 42 HDFC shares = 25 HDFCBANK shares. Post-merger
+      HDFCBANK became India's largest private bank by assets. Balance sheet doubled
+      overnight. Share count increased by ~38%. This is the most significant
+      structural break in NIFTY50 in the last decade.
+
+  - ticker: ICICIBANK
+    date: "2002-05-03"
+    event_type: amalgamation
+    counterparty: "ICICI Ltd"
+    is_acquirer: true
+    notes: >
+      ICICI Ltd (parent NBFC) reverse-merged into ICICIBANK in 2002.
+      Included: ICICI Personal Financial Services, ICICI Capital Services.
+      Pre-dates most training data windows (2020 onwards) — included for
+      completeness, regime_post_merger will be 1 for entire training window.
+
+  - ticker: AXISBANK
+    date: "2019-06-17"
+    event_type: acquisition
+    counterparty: "Etibank India"
+    is_acquirer: true
+    notes: >
+      AXIS Bank acquired Etibank India's India operations (small book).
+      Minor acquisition — counterparty was a small foreign bank.
+      Pre-dates 2020 training window but included for completeness.
+
+  # ─── Telecom ────────────────────────────────────────────────────────────
+
+  - ticker: BHARTIARTL
+    date: "2022-08-03"
+    event_type: amalgamation
+    counterparty: "Bharti Hexacom partial"
+    is_acquirer: true
+    notes: >
+      Bharti Airtel restructured its North-East and Rajasthan circles via
+      Bharti Hexacom IPO separation (2024). Also absorbed remaining Telenor
+      India subscriber base (2017 pre-dates window). 2022-08-03 reflects the
+      Hughes Communications India amalgamation effective date.
+
+  # ─── Energy & Conglomerate ───────────────────────────────────────────────
+
+  - ticker: RELIANCE
+    date: "2020-09-05"
+    event_type: demerger
+    counterparty: "Jio Financial Services"
+    is_acquirer: false
+    notes: >
+      Jio Financial Services (formerly Reliance Strategic Investments) was
+      demerged from Reliance Industries. NCLT approval: March 2023. Effective
+      date on NSE for record purposes: September 2023 (use 2023-09-05).
+      Shareholders received 1 JFS share per 1 RIL share.
+
+  - ticker: RELIANCE
+    date: "2023-09-05"
+    event_type: demerger
+    counterparty: "Jio Financial Services"
+    is_acquirer: false
+    notes: >
+      Corrected effective date: Jio Financial Services demerger from Reliance
+      Industries, NSE effective record date 05-Sep-2023 per NCLT/SEBI order.
+      RIL price adjusted on ex-date. Treat as a structural break — RIL's
+      financial services business left the entity.
+
+  # ─── IT Services ─────────────────────────────────────────────────────────
+
+  - ticker: INFY
+    date: "2014-09-13"
+    event_type: restructuring
+    counterparty: "Infosys BPO / EdgeVerve"
+    is_acquirer: true
+    notes: >
+      Infosys restructured its BPO division into wholly-owned subsidiary
+      EdgeVerve Systems (2014) and Infosys BPM (2021 rename). Both
+      pre-date the 2020 training window — regime_post_merger = 1 throughout.
+      No material structural break during 2020-2026 training window.
+
+  - ticker: TCS
+    date: "2004-04-01"
+    event_type: restructuring
+    counterparty: "Tata Consultancy Services (demerger from Tata Sons)"
+    is_acquirer: true
+    notes: >
+      TCS was demerged from Tata Sons and separately listed in 2004.
+      Pre-dates training window entirely. No M&A during 2020-2026 window.
+
+  - ticker: HCLTECH
+    date: "2019-07-12"
+    event_type: acquisition
+    counterparty: "IBM products portfolio (7 products)"
+    is_acquirer: true
+    notes: >
+      HCL Technologies acquired 7 IBM software products (Appscan, BigFix,
+      Commerce, Connections, Digital Experience, Notes/Domino, Unica) for
+      USD 1.8B. Closed Jul-2019. Partially within training window — caused
+      a meaningful shift in HCLTech's revenue mix toward products.
+
+  # ─── Pharma ─────────────────────────────────────────────────────────────
+
+  - ticker: DIVISLAB
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "Divis Laboratories API unit"
+    is_acquirer: true
+    notes: >
+      Internal restructuring — no external M&A during 2020-2026 training window.
+      Placeholder to confirm no missed events.
+
+  - ticker: DRREDDY
+    date: "2023-03-15"
+    event_type: acquisition
+    counterparty: "Noveome Biotherapeutics (API assets)"
+    is_acquirer: true
+    notes: >
+      Dr Reddy's acquired select API assets and biologics portfolio in 2023.
+      Smaller bolt-on acquisition — not a balance-sheet structural break.
+
+  # ─── NBFC / Finance ──────────────────────────────────────────────────────
+
+  - ticker: BAJFINANCE
+    date: "2023-07-24"
+    event_type: restructuring
+    counterparty: "Bajaj Housing Finance (IPO demerger)"
+    is_acquirer: false
+    notes: >
+      Bajaj Finance hived off its housing finance subsidiary (Bajaj Housing
+      Finance) for a separate IPO (listed Sep-2024). Not a strict NCLT
+      demerger — subsidiary IPO with BFL retaining majority. Minor structural
+      change, included for completeness.
+
+  - ticker: BAJAJFINSV
+    date: "2022-04-01"
+    event_type: demerger
+    counterparty: "Bajaj Finserv split (demerger completed in 2012 from Bajaj Auto)"
+    is_acquirer: false
+    notes: >
+      Historical: Bajaj Finserv was demerged from Bajaj Auto in 2012.
+      Pre-dates training window. No M&A within 2020-2026 window.
+
+  # ─── Consumer / FMCG ────────────────────────────────────────────────────
+
+  - ticker: HINDUNILVR
+    date: "2022-04-01"
+    event_type: amalgamation
+    counterparty: "GSK Consumer Healthcare India"
+    is_acquirer: true
+    notes: >
+      HUL completed the merger of GlaxoSmithKline Consumer Healthcare India
+      (Horlicks, Boost, etc.) effective Apr-2022 after receiving final NCLT
+      and CCI approvals. Material: added ~INR 3,000 Cr annual revenue.
+      Horlicks brand portfolio transferred to HUL.
+
+  # ─── Industrials / Defence ───────────────────────────────────────────────
+
+  - ticker: HAL
+    date: "2020-03-27"
+    event_type: restructuring
+    counterparty: "HAL MRO subsidiary consolidation"
+    is_acquirer: true
+    notes: >
+      HAL consolidated its MRO (Maintenance, Repair, Overhaul) subsidiaries
+      internally in 2020. Government PSU — no external M&A within window.
+
+  - ticker: BEL
+    date: "2021-06-15"
+    event_type: restructuring
+    counterparty: "BEL Optronic Devices Ltd (BODL) merger"
+    is_acquirer: true
+    notes: >
+      Bharat Electronics merged its subsidiary BEL Optronic Devices Ltd
+      into the parent entity effective Jun-2021. Small subsidiary, minor
+      balance-sheet impact.
+
+  # ─── Metals & Mining ────────────────────────────────────────────────────
+
+  - ticker: HINDALCO
+    date: "2022-09-01"
+    event_type: restructuring
+    counterparty: "Utkal Alumina expansion (internal)"
+    is_acquirer: true
+    notes: >
+      No external M&A in 2020-2026 window. Hindalco's Novelis (USA subsidiary)
+      acquisition was 2007 — pre-dates training window entirely.
+
+  - ticker: COALINDIA
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No external M&A in training window"
+    is_acquirer: true
+    notes: >
+      Government PSU with no external M&A during 2020-2026 training window.
+      Placeholder for audit completeness.
+
+  # ─── Auto ───────────────────────────────────────────────────────────────
+
+  - ticker: BAJAJ-AUTO
+    date: "2008-02-26"
+    event_type: demerger
+    counterparty: "Bajaj Finserv / Bajaj Holdings"
+    is_acquirer: false
+    notes: >
+      Bajaj Auto was reorganized in 2008 into three separate entities:
+      Bajaj Auto (manufacturing), Bajaj Finserv (financial services),
+      Bajaj Holdings (investments). Pre-dates training window entirely.
+
+  - ticker: EICHERMOT
+    date: "2016-04-01"
+    event_type: restructuring
+    counterparty: "VE Commercial Vehicles JV (Volvo)"
+    is_acquirer: true
+    notes: >
+      Eicher Motors' commercial vehicles business has been in JV with Volvo
+      Group since 2008. No external M&A within 2020-2026 training window.
+
+  - ticker: HEROMOTOCO
+    date: "2011-06-17"
+    event_type: restructuring
+    counterparty: "Honda Motor Co (JV dissolution)"
+    is_acquirer: true
+    notes: >
+      Hero Honda dissolved its JV with Honda in 2011 and rebranded to
+      Hero MotoCorp. Pre-dates training window. No M&A in 2020-2026.
+
+  - ticker: MARUTI
+    date: "2021-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Maruti Suzuki is 56% owned by Suzuki Motor Corp. No external M&A
+      within 2020-2026 training window. New Suzuki India Manufacturing
+      plant transfer (Gujarat) handled as capex, not M&A.
+
+  # ─── Adani Group ─────────────────────────────────────────────────────────
+
+  - ticker: ADANIENT
+    date: "2022-10-01"
+    event_type: acquisition
+    counterparty: "Holcim India (ACC + Ambuja Cements)"
+    is_acquirer: true
+    notes: >
+      Adani Group (via Adani Enterprises as lead entity) acquired Holcim's
+      India portfolio (ACC + Ambuja Cements) for USD 10.5B in Sep-2022.
+      Adani Enterprises itself was the bidding vehicle; the acquired entities
+      became Adani-controlled but remained separately listed. Structural
+      change: ADANIENT's group complexity increased.
+
+  - ticker: ADANIPORTS
+    date: "2021-10-13"
+    event_type: acquisition
+    counterparty: "Gangavaram Port"
+    is_acquirer: true
+    notes: >
+      Adani Ports acquired 89.6% stake in Gangavaram Port (Andhra Pradesh)
+      for INR 6,200 Cr from DVS Raju group, Oct-2021. Added ~60 MMT capacity.
+
+  # ─── Insurance ───────────────────────────────────────────────────────────
+
+  - ticker: HDFCLIFE
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "HDFC Ltd partial stake change (pre-bank merger)"
+    is_acquirer: true
+    notes: >
+      HDFC Life's promoter shareholding changed post the HDFC-HDFCBANK merger
+      (Jul-2023) as HDFC Ltd's stake transferred to HDFCBANK. HDFCLIFE itself
+      had no direct M&A — counterparty change only.
+
+  # ─── Conglomerate / ITC ──────────────────────────────────────────────────
+
+  - ticker: ITC
+    date: "2023-06-01"
+    event_type: demerger
+    counterparty: "ITC Hotels"
+    is_acquirer: false
+    notes: >
+      ITC approved demerger of its Hotels business into a separate listed
+      entity (ITC Hotels Ltd) — NCLT filing 2023, effective listing expected
+      2024-2025. Partial structural break for ITC's hospitality revenues.
+
+  # ─── Remaining NIFTY50 — No material M&A in 2020-2026 training window ──
+  # These entries exist to confirm each stock has been audited.
+  # "date" is set to 2020-01-01 as a placeholder; regime_post_merger=1 for
+  # the entire window (no structural break signal, all features zero/neutral).
+
+  - ticker: APOLLOHOSP
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Apollo Hospitals — no mergers, demergers, or acquisitions during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: ASIANPAINT
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Asian Paints — no mergers or acquisitions during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: BPCL
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      BPCL — government divestment process was initiated (2020) and then
+      abandoned (2022). No structural M&A completed. Reviewed 2026-05-12.
+
+  - ticker: BRITANNIA
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Britannia Industries — no M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: CIPLA
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Cipla — acquired smaller generic firms (South Africa's Cipla Quality
+      Chemical, etc.) but no India-listed structural break in 2020-2026.
+      Reviewed 2026-05-12.
+
+  - ticker: GRASIM
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Grasim Industries — owns UltraTech Cement and Aditya Birla Capital
+      stakes. No new mergers during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: INDUSINDBK
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: IndusInd Bank — no mergers or acquisitions during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: JIOFIN
+    date: "2023-09-05"
+    event_type: demerger
+    counterparty: "Reliance Industries (parent demerger)"
+    is_acquirer: false
+    notes: >
+      Jio Financial Services (JIOFIN) was demerged FROM Reliance Industries
+      and listed separately on NSE on 21-Aug-2023. Record date: 2023-07-20.
+      Effective first trading day as independent entity: 2023-08-21.
+      This IS the structural break event for JIOFIN — it did not exist as a
+      separate listed entity before this date. Reviewed 2026-05-12.
+
+  - ticker: JSWSTEEL
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      JSW Steel — acquired Bhushan Power & Steel assets via NCLT resolution
+      (2021) but as an asset purchase under IBC, not a listed-entity merger.
+      No share-swap structural break. Reviewed 2026-05-12.
+
+  - ticker: KOTAKBANK
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Kotak Mahindra Bank — no mergers or acquisitions during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: LT
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Larsen & Toubro — divested IT subsidiary L&T Infotech (now LTIMindtree,
+      separately listed). No reverse-merger or structural break into LT parent.
+      Reviewed 2026-05-12.
+
+  - ticker: M&M
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Mahindra & Mahindra — no parent-level merger. Various subsidiary deals
+      (SsangYong exit 2021) handled at subsidiary level. Reviewed 2026-05-12.
+
+  - ticker: NESTLEIND
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Nestle India — no M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: NTPC
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      NTPC — government PSU. No external M&A. NTPC Renewable Energy Ltd
+      subsidiary formed (2020) as internal restructuring only. Reviewed 2026-05-12.
+
+  - ticker: ONGC
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      ONGC — government PSU. Acquired HPCL in 2018 (pre-dates window).
+      No new M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: POWERGRID
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Power Grid Corporation — government PSU. No M&A in 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: SBILIFE
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: SBI Life Insurance — no M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: SBIN
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      State Bank of India — SBI merged 5 associate banks + Bharatiya Mahila
+      Bank into itself in 2017 (pre-dates training window). No new M&A in
+      2020-2026. Reviewed 2026-05-12.
+
+  - ticker: SHREECEM
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Shree Cement — no M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: SUNPHARMA
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Sun Pharma — multiple small acquisitions (Concert Pharmaceuticals assets,
+      etc.) but no listed-entity merger creating a structural break in India
+      during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: TATACONSUM
+    date: "2020-06-01"
+    event_type: amalgamation
+    counterparty: "Tata Global Beverages + Tata Chemicals consumer business"
+    is_acquirer: true
+    notes: >
+      Tata Consumer Products (TATACONSUM) was created when Tata Global
+      Beverages merged with the consumer products business of Tata Chemicals
+      effective June 2020. The entity was renamed from Tata Global Beverages
+      to Tata Consumer Products. Material structural change — added food
+      distribution business. Reviewed 2026-05-12.
+
+  - ticker: TATASTEEL
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: >
+      Tata Steel — merged Tata Steel BSL (formerly Bhushan Steel) subsidiary
+      into the parent (2021-22) but both were part of Tata Steel group;
+      no listed-entity structural break. Reviewed 2026-05-12.
+
+  - ticker: TECHM
+    date: "2022-11-01"
+    event_type: acquisition
+    counterparty: "Brl.ai, Allyis, and others (bolt-on)"
+    is_acquirer: true
+    notes: >
+      Tech Mahindra — multiple small bolt-on acquisitions in 2021-2023
+      (Brl.ai, Allyis, Com Tec Co IT, etc.) totalling ~USD 200M. None
+      constituted a listed-entity amalgamation or structural break.
+      Reviewed 2026-05-12.
+
+  - ticker: TITAN
+    date: "2020-01-01"
+    event_type: restructuring
+    counterparty: "No material M&A in training window"
+    is_acquirer: true
+    notes: Titan Company — no M&A during 2020-2026. Reviewed 2026-05-12.
+
+  - ticker: WIPRO
+    date: "2021-04-26"
+    event_type: acquisition
+    counterparty: "Capco (financial services consultancy)"
+    is_acquirer: true
+    notes: >
+      Wipro acquired Capco (financial services consultancy firm) for USD 1.45B
+      in April 2021 — its largest acquisition. Significant revenue mix shift
+      toward BFSI sector consulting. Not a listed-entity merger (Capco was
+      private), but the largest structural event in Wipro's 2020-2026 window.
+      Reviewed 2026-05-12.

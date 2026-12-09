@@ -1,0 +1,133 @@
+# Which tickers to process
+underlyings:
+  - RELIANCE
+  - HDFCBANK
+  - ICICIBANK
+  - INFY
+  - TCS
+  - SBIN
+  - AXISBANK
+  - KOTAKBANK
+  - LT
+  - ITC
+  - BHARTIARTL
+  - HINDUNILVR
+  - BAJFINANCE
+  - ASIANPAINT
+  - HCLTECH
+  - MARUTI
+  - TITAN
+  - SUNPHARMA
+  - ONGC
+  - POWERGRID
+  - ULTRACEMCO
+  - NTPC
+  - NESTLEIND
+  - WIPRO
+  - BAJAJFINSV
+  - TATASTEEL
+  - ADANIGREEN
+  - M&M
+  - DIVISLAB
+  - JSWSTEEL
+  - EICHERMOT
+  - TECHM
+  - BRITANNIA
+  - COALINDIA
+  - GRASIM
+  - HDFCLIFE
+  - INDUSINDBK
+  - DRREDDY
+  - CIPLA
+  - HEROMOTOCO
+  - SBILIFE
+  - BAJAJ_AUTO
+  - SHREECEM
+  - APOLLOHOSP
+  - UPL
+  - BPCL
+  - HINDALCO
+  - DLF
+  - BANKNIFTY
+  - NIFTY50
+  # …add more as needed…
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Output directory (all raw / features / models / logs live under here)
+output_dir: "intraday/outputs"
+
+# Column names
+date_column:   "Date"
+ticker_column: "Ticker"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Zerodha intraday fetcher settings
+zerodha:
+  # How many calendar days back to pull (max 30d for minute data)
+  history_days: 30
+
+  # Zerodha interval string passed to historical_data
+  interval: "5minute"
+
+  # Number of concurrent threads to use
+  max_workers: 5
+
+# ─────────────────────────────────────────────────────────────────────────────
+# (Optional) Alpha Vantage fallback — you can comment this out if unused
+alpha_vantage:
+  api_key: "<YOUR_ALPHA_VANTAGE_KEY>"
+  max_workers: 3
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Feature engineering settings
+features:
+  # Name of the target column created during feature build
+  target_column:     "next_direction"
+
+  # Window lengths (in number of bars) to build multi‐window features
+  window_lengths:    [5, 10, 60]
+
+  # TA‐Lib params
+  rsi_period:         14
+  macd:
+    fast:             12
+    slow:             26
+    signal:           9
+  bbands_period:      20
+  # Rolling/momentum
+  ma_windows:         [5, 10]
+  zscore_window:      20
+  momentum_window:    10
+  volatility_window:  10
+
+# ─────────────────────────────────────────────────────────────────────────────
+# XGBoost hyperparameters
+xgb:
+  cls_params:
+    objective:           "binary:logistic"
+    eval_metric:         "logloss"
+    use_label_encoder:   False
+  cls_rounds: 50
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LSTM hyperparameters
+lstm:
+  window_length: 60
+  # You can specify a single int or a list [first_layer_units, second_layer_units]
+  units:       [64, 32]
+  dropout:     0.2
+  lr:          0.0001
+  epochs:      20
+  batch_size:  64
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Drift detection / backtest settings
+drift:
+  # Rolling window length for drift metric
+  window:    50
+
+  # Threshold above which you’ll flag drift
+  threshold: 0.1
+
+ # Train/Test split fraction (time-based)
+test_split:          0.2 

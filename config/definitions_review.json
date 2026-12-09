@@ -1,0 +1,90 @@
+{
+  "run_at": "2026-06-15T03:58:30.829239+00:00",
+  "apply_mode": false,
+  "summary": {
+    "total": 6,
+    "confirmed": 0,
+    "needs_review": 6,
+    "updated": 0
+  },
+  "checks": [
+    {
+      "slug": "ltcg",
+      "term": "LTCG (Long-Term Capital Gains)",
+      "category": "tax_rate",
+      "db_body": "LTCG on listed equity is taxed at 12.5% (Budget 2024, effective July 2024) for gains above ₹1.25L per year. Holding period > 12 months qualifies as long-term for equity. Grandfathering: gains accrued before Jan 31, 2018 are exempt. STT must have been paid on purchase and sale. Debt MF LTCG = slab rate (no indexation post March 2023 budget change).",
+      "expected_body": "LTCG on listed equity is taxed at 12.5% (Budget 2024, effective July 2024) for gains above ₹1.25L per year. Holding period > 12 months qualifies as long-term for equity. Grandfathering: gains accrued before Jan 31, 2018 are exempt. STT must have been paid on purchase and sale. Debt MF LTCG = slab rate (no indexation post March 2023 budget change).",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://cleartax.in/s/ltcg-tax",
+      "keywords_found": [],
+      "needs_update": false,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    },
+    {
+      "slug": "stcg",
+      "term": "STCG (Short-Term Capital Gains)",
+      "category": "tax_rate",
+      "db_body": "STCG on listed equity is taxed at 20% (Budget 2024, effective July 2024). Holding period ≤ 12 months. STT must be paid. STCG from debt funds taxed at slab rate. Intraday equity is treated as speculative business income — taxed at slab rate, losses can only offset speculative gains.",
+      "expected_body": "STCG on listed equity is taxed at 20% (Budget 2024, effective July 2024). Holding period ≤ 12 months. STT must be paid. STCG from debt funds taxed at slab rate. Intraday equity is treated as speculative business income — taxed at slab rate, losses can only offset speculative gains.",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://cleartax.in/s/short-term-capital-gains-tax",
+      "keywords_found": [],
+      "needs_update": false,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    },
+    {
+      "slug": "stt",
+      "term": "STT (Securities Transaction Tax)",
+      "category": "tax_rate",
+      "db_body": "STT is levied on every equity trade on Indian exchanges. Delivery purchase: 0.1%. Delivery sale: 0.1%. Intraday (non-delivery): 0.025% (sell side only). F&O options sell: 0.0625% on premium. STT is auto-deducted by the broker and is non-refundable. It is not deductible as a business expense if you are a non-trader investor.",
+      "expected_body": "STT is levied on every equity trade on Indian exchanges. Delivery purchase: 0.1%. Delivery sale: 0.1%. Intraday (non-delivery): 0.025% (sell side only). F&O options sell: 0.0625% on premium. STT is auto-deducted by the broker and is non-refundable. It is not deductible as a business expense if you are a non-trader investor.",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://cleartax.in/s/securities-transaction-tax",
+      "keywords_found": [],
+      "needs_update": false,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    },
+    {
+      "slug": "circuit-breaker",
+      "term": "Circuit Breaker (Upper / Lower Circuit)",
+      "category": "sebi_regulation",
+      "db_body": "A circuit breaker halts trading when a stock or index moves beyond a preset % in a session. For individual stocks: ±5%, ±10%, or ±20% depending on market cap/liquidity. For indices: NIFTY triggers at 10%, 15%, 20% moves. Upper circuit = stock locked at the high (no sellers, only buyers). Lower circuit = stock locked at the low (no buyers, only sellers).",
+      "expected_body": "A circuit breaker halts trading when a stock or index moves beyond a preset % in a session. For individual stocks: ±5%, ±10%, or ±20% depending on market cap/liquidity. For indices: NIFTY triggers at 10%, 15%, 20% moves. Upper circuit = stock locked at the high (no sellers, only buyers). Lower circuit = stock locked at the low (no buyers, only sellers).",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://www.sebi.gov.in/legal/circulars/",
+      "keywords_found": [],
+      "needs_update": false,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    },
+    {
+      "slug": "t1-settlement",
+      "term": "T+1 Settlement",
+      "category": "market_structure",
+      "db_body": "India moved to T+1 settlement for equity by January 2023 (phased rollout). This means shares bought today are credited to your Demat and funds are released to the seller the very next trading day. Previously T+2. T+1 reduces counterparty risk and reduces the time your money is locked in transit. Most Asian markets still use T+2 or T+3.",
+      "expected_body": "India moved to T+1 settlement for equity by January 2023 (phased rollout). This means shares bought today are credited to your Demat and funds are released to the seller the very next trading day. Previously T+2. T+1 reduces counterparty risk and reduces the time your money is locked in transit. SEBI introduced optional T+0 settlement (beta) for select stocks from March 2024 — this is separate from the mandatory T+1 cycle for all equities.",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://www.nseindia.com/",
+      "keywords_found": [],
+      "needs_update": true,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    },
+    {
+      "slug": "dividend",
+      "term": "Dividend (Interim / Final)",
+      "category": "tax_rate",
+      "db_body": "A dividend is the company's cash distribution to shareholders from profits. Interim dividend: paid during the financial year. Final dividend: approved at AGM. Record date: must own shares on this date to receive dividend. Ex-dividend date: first day shares trade without dividend entitlement (typically 1 trading day before record date). Tax: ₹5,000+ dividend is taxed as income (post-2020 DDT abolition).",
+      "expected_body": "A dividend is the company's cash distribution to shareholders from profits. Interim dividend: paid during the financial year. Final dividend: approved at AGM. Record date: must own shares on this date to receive dividend. Ex-dividend date: first day shares trade without dividend entitlement (typically 1 trading day before record date). Tax: dividends are taxed as income at slab rate (DDT abolished April 2020). TDS at 10% if annual dividend from a company exceeds ₹5,000.",
+      "source_confirmed": false,
+      "source_method": "claude",
+      "source_url_checked": "https://cleartax.in/s/dividend-tax-india",
+      "keywords_found": [],
+      "needs_update": true,
+      "notes": "ANTHROPIC_API_KEY not set — skipped Claude verification"
+    }
+  ]
+}

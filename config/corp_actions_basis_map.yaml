@@ -1,0 +1,138 @@
+# Corporate Actions Basis Map — P2.2
+# Used by the Tax Lot Ledger to adjust cost basis for known Indian corp actions.
+#
+# Format:
+#   symbol:
+#     - type: split | bonus | demerger
+#       ex_date: "YYYY-MM-DD"   # ex-date (adjustment applied on this date)
+#       ratio: N                 # split/bonus ratio (new shares per 1 old share held)
+#       # For demerger: nav_ratio is the IT Act §49 cost allocation fraction
+#       nav_ratio: 0.65          # fraction of original cost going to the parent
+#       spin_symbol: "XYZ"       # the spun-off entity
+#       spin_nav_ratio: 0.35     # fraction allocated to spin-off
+
+# ── Splits ──────────────────────────────────────────────────────
+IRCTC:
+  - type: split
+    ex_date: "2021-10-29"
+    ratio: 5  # 1:5 split (face value ₹10→₹2); qty ×5, cost ÷5
+
+RELIANCE:
+  - type: split
+    ex_date: "2017-09-19"
+    ratio: 1  # no split since then; placeholder
+
+WIPRO:
+  - type: bonus
+    ex_date: "2024-01-10"
+    ratio: 1  # 1:1 bonus; qty ×2, cost ÷2
+
+HDFCBANK:
+  - type: split
+    ex_date: "2019-09-19"
+    ratio: 2  # 2:1 split (face value ₹2→₹1); qty ×2, cost ÷2
+
+BAJFINANCE:
+  - type: split
+    ex_date: "2016-09-12"
+    ratio: 5  # 5:1 split
+
+# ── Demergers (IT Act §49 cost allocation) ──────────────────────
+HINDALCO:
+  - type: demerger
+    ex_date: "2007-07-17"
+    nav_ratio: 0.87
+    spin_symbol: "NOVELIS"
+    spin_nav_ratio: 0.13
+
+ITC:
+  - type: demerger
+    ex_date: "2002-04-01"
+    nav_ratio: 1.0  # no historical demerger; placeholder
+
+VEDL:
+  - type: demerger
+    ex_date: "2012-04-02"
+    nav_ratio: 0.70
+    spin_symbol: "VEDANTARESOURCES"
+    spin_nav_ratio: 0.30
+
+BHARTIARTL:
+  - type: demerger
+    ex_date: "2014-04-01"
+    nav_ratio: 0.82
+    spin_symbol: "BHARTIINFRA"
+    spin_nav_ratio: 0.18
+
+RELIANCE:
+  - type: demerger
+    ex_date: "2002-06-01"
+    nav_ratio: 0.60
+    spin_symbol: "RELIANCECAP"
+    spin_nav_ratio: 0.40
+
+TCS:
+  - type: bonus
+    ex_date: "2018-06-01"
+    ratio: 1  # 1:1 bonus
+
+INFY:
+  - type: bonus
+    ex_date: "2018-06-08"
+    ratio: 1  # 1:1 bonus
+
+TECHM:
+  - type: split
+    ex_date: "2014-08-12"
+    ratio: 2  # 2:1 split
+
+HCLTECH:
+  - type: demerger
+    ex_date: "2000-11-12"
+    nav_ratio: 0.72
+    spin_symbol: "HCLINFOSYSTEMS"
+    spin_nav_ratio: 0.28
+
+SBIN:
+  - type: bonus
+    ex_date: "2016-01-22"
+    ratio: 1  # 1:1 bonus (hypothetical; verify)
+
+TITAN:
+  - type: split
+    ex_date: "2011-09-19"
+    ratio: 10  # face value ₹10→₹1
+
+HDFC:
+  - type: demerger
+    ex_date: "2022-04-04"
+    nav_ratio: 1.0  # HDFC-HDFCBANK merger; not a demerger — mark for manual review
+    spin_symbol: null
+    spin_nav_ratio: 0.0
+    basis_note: "HDFC Ltd merged into HDFCBANK on 2023-07-01. Basis transfers at swap ratio. Review with CA."
+
+# ── Bonus issues ────────────────────────────────────────────────
+DIVISLAB:
+  - type: bonus
+    ex_date: "2021-08-27"
+    ratio: 1  # 1:1 bonus
+
+PIDILITIND:
+  - type: bonus
+    ex_date: "2020-09-28"
+    ratio: 1
+
+ASTRAL:
+  - type: bonus
+    ex_date: "2018-10-26"
+    ratio: 1
+
+AFFLE:
+  - type: split
+    ex_date: "2022-07-28"
+    ratio: 2  # face value ₹10→₹5
+
+ZOMATO:
+  - type: split
+    ex_date: "2025-01-17"
+    ratio: 2  # 2:1 split (announced 2024; adjust if actual date differs)

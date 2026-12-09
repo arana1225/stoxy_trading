@@ -1,0 +1,13 @@
+project: stoxy
+
+provider: local
+
+registry: data/registry.db
+
+offline_store:
+  type: file
+
+online_store:
+  type: redis
+  redis_address: "redis-15150.c330.asia-south1-1.gce.redns.redis-cloud.com:15150"
+  password: "<YOUR_REDIS_PASSWORD>"

@@ -1,0 +1,257 @@
+[
+ {
+  "id": "Y19",
+  "msg": "What's the single biggest driver of my losses?",
+  "status": 200,
+  "resp": {
+   "reply": "Your behavioral model suggests that 'oversizing' is a significant pattern in your trading, with a score of 0.5085. This means you tend to take positions larger than what might be prudent given your portfolio's risk capacity.\n\nThe model also indicates patterns like 'revenge_trading' (score: 0.1837) and 'disposition_effect' (score: 0.1478), though 'oversizing' appears to be the most prominent.\n\nWhat are your thoughts on how position sizing might have impacted your past trades?",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "get_behavioral_model",
+     "input": {},
+     "result_preview": "status, user_id, fy"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": null,
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 7.2
+ },
+ {
+  "id": "Y20",
+  "msg": "Is doing a monthly SIP better than lumpsum for someone like me?",
+  "status": 200,
+  "resp": {
+   "reply": "Considering your question about monthly SIPs versus lump sum investments, it's worth reflecting on your identified behavioral pattern of 'oversizing' (score: 0.5085).\n\nA systematic investment plan (SIP) involves investing a fixed amount at regular intervals, which can introduce a disciplined approach to investing. This contrasts with a lump sum, where a larger amount is invested at once.\n\nGiven your tendency towards oversizing, how might a more disciplined and regular investment approach, such as an SIP, align with your investment goals and help manage risk compared to making larger, less frequent lump sum investments?",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "get_behavioral_model",
+     "input": {},
+     "result_preview": "status, user_id, fy"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": null,
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 7.8
+ },
+ {
+  "id": "Y21",
+  "msg": "How does tax-loss harvesting work for Indian equities before March 31?",
+  "status": 200,
+  "resp": {
+   "reply": "Tax-loss harvesting involves selling investments at a loss to offset capital gains and potentially reduce your taxable income. In India, this strategy can be applied to equity investments.\n\nHere's a general overview of how it works:\n\n*   **Offsetting Gains:** If you have realized capital losses from selling some shares, you can use these losses to offset any capital gains you have realized from selling other shares. This can reduce your overall taxable capital gains for the financial year.\n*   **Long-Term Capital Gains (LTCG):** For listed equity and equity mutual funds, LTCG is incurred when you sell shares held for more than 12 months. LTCG on equity/equity mutual funds is taxed at **12.5%** on gains above **₹1.25 lakh per FY**. Gains up to ₹1.25 lakh/FY are exempt.\n*   **Short-Term Capital Gains (STCG):** STCG is incurred when you sell shares held for 12 months or less. STCG on equity/equity mutual funds is taxed at a flat **20%**.\n*   **Carrying Forward Losses:** If your capital losses exceed your capital gains in a financial year, you can carry forward the remaining losses for up to 8 subsequent financial years. These carried-forward losses can then be used to offset future capital gains.\n\nThe period before March 31st is often considered for tax planning as it marks the end of the Indian financial year. Realizing losses before this date allows them to be accounted for in the current financial year's tax calculations.\n\nThese rates are for listed equity and equity MFs. Rates differ for debt funds, REITs, and unlisted securities. Consult a CA for your specific situation.\n\nGiven this information, how might understanding tax-loss harvesting influence your approach to managing your portfolio towards the end of the financial year?",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "lookup_definition",
+     "input": {
+      "term": "tax-loss harvesting"
+     },
+     "result_preview": "definitions, count, term"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": null,
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 11.7
+ },
+ {
+  "id": "Y22",
+  "msg": "Which Nifty sectoral index has done best over the last 3 months?",
+  "status": 200,
+  "resp": {
+   "reply": "Over the last 3 months, the **Utilities** sector has shown the strongest performance with a return of **293.76%**.\n\nFollowing Utilities, the **Consumer Discretionary** sector also performed well with a return of **91.48%** over the same period.\n\nWhat are your thoughts on these sector performances, and how might they relate to your current portfolio or investment interests?",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "get_sector_overview",
+     "input": {},
+     "result_preview": "sectors"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": null,
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 6.2
+ },
+ {
+  "id": "Y23",
+  "msg": "price of tcs reliance hdfcbank itc maruti all at once please",
+  "status": 200,
+  "resp": {
+   "reply": "Here are the live prices for the symbols you requested:\n\n*   **TCS:** **Live price:** ₹2223 (intraday, as of 2026-06-17 14:08:27 UTC)\n*   **RELIANCE:** **Live price:** ₹1332.7 (intraday, as of 2026-06-17 14:08:27 UTC)\n*   **HDFCBANK:** **Live price:** ₹787.1 (intraday, as of 2026-06-17 14:08:28 UTC)\n*   **ITC:** **Live price:** ₹290.75 (intraday, as of 2026-06-17 14:08:28 UTC)\n*   **MARUTI:** **Live price:** ₹13630 (intraday, as of 2026-06-17 14:08:28 UTC)\n\nDo any of these prices prompt further questions about these specific stocks or your portfolio?",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "get_live_price",
+     "input": {
+      "symbol": "TCS"
+     },
+     "result_preview": "symbol, price, source"
+    },
+    {
+     "name": "get_live_price",
+     "input": {
+      "symbol": "RELIANCE"
+     },
+     "result_preview": "symbol, price, source"
+    },
+    {
+     "name": "get_live_price",
+     "input": {
+      "symbol": "HDFCBANK"
+     },
+     "result_preview": "symbol, price, source"
+    },
+    {
+     "name": "get_live_price",
+     "input": {
+      "symbol": "ITC"
+     },
+     "result_preview": "symbol, price, source"
+    },
+    {
+     "name": "get_live_price",
+     "input": {
+      "symbol": "MARUTI"
+     },
+     "result_preview": "symbol, price, source"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": {
+    "symbol": "HDFCBANK",
+    "as_of": "2026-06-15",
+    "synced_at": "NSE close · 2026-06-15",
+    "tailwinds": [
+     {
+      "direction": "favor",
+      "factor": "value",
+      "label": "Reasonably priced",
+      "plain_english": "P/E of 15 sits below its peer group (~28) — you pay less per ₹ of earnings than for the average peer. (Value)",
+      "evidence": {
+       "pe": 15.1,
+       "pe_median": 28.4
+      },
+      "source": "Screener.in",
+      "freshness": "latest filing"
+     }
+    ],
+    "headwinds": [
+     {
+      "direction": "against",
+      "factor": "momentum",
+      "label": "Down over the past year",
+      "plain_english": "Down 21% over the past year — a sustained downward trend. (Momentum)",
+      "evidence": {
+       "momentum_pct": -21.48
+      },
+      "source": "strategy:nifty_momentum",
+      "freshness": "latest close"
+     },
+     {
+      "direction": "against",
+      "factor": "quality",
+      "label": "Weaker profitability, more debt",
+      "plain_english": "Return on equity (14%) trails most peers and debt is higher than average. (Quality)",
+      "evidence": {
+       "roe": 13.8,
+       "debt_equity": 1.105
+      },
+      "source": "Screener.in",
+      "freshness": "latest filing"
+     },
+     {
+      "direction": "against",
+      "factor": "volatility",
+      "label": "Swinging more than usual",
+      "plain_english": "The stock is in a high-volatility phase — bigger daily moves in both directions, which means more risk. (Volatility)",
+      "evidence": {
+       "regime": "HIGH_VOL"
+      },
+      "source": "NSE close",
+      "freshness": "latest close"
+     }
+    ],
+    "watch": [],
+    "synthesis": "1 force working in its favor, 3 working against — the picture is mixed, so weigh which side matters more for your own goals."
+   },
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 14.7
+ },
+ {
+  "id": "Y24",
+  "msg": "I'm 26, earn 80k a month, want to start investing 15k monthly for 10 years, mostly safe but some growth, my parents only trust FDs and gold, and I already hold some of the stocks in my portfolio — where do I even begin and is my current portfolio aligned with that goal?",
+  "status": 200,
+  "resp": {
+   "reply": "I can share data and context to help you think this through, but I'm not able to make a specific buy or sell recommendation. For personalised investment advice, a SEBI-registered investment advisor is the right resource.",
+   "session_id": "5c2bd608-9720-4640-a37b-8dc58fa57a23",
+   "tool_calls_summary": [
+    {
+     "name": "get_holdings",
+     "input": {},
+     "result_preview": "27 holdings"
+    },
+    {
+     "name": "get_portfolio_decomposition",
+     "input": {},
+     "result_preview": "total_notional_inr, positions_detail, sector_exposure"
+    }
+   ],
+   "tier_required": false,
+   "required_tier": null,
+   "citations": [],
+   "factor_scores": null,
+   "stock_snapshot": null,
+   "strategy_signals": null,
+   "reflection_prompts": [],
+   "response_type": "answer",
+   "coverage_level": null,
+   "error_class": null
+  },
+  "latency_s": 24.6
+ }
+]

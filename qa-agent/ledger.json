@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "updated_at": "2026-05-28T00:00:00Z",
+  "invariants": [
+    { "id": "INV-AUTH-001", "surface": "auth", "description": "Every protected route returns 401 on missing/invalid/expired JWT.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-AUTH-002", "surface": "auth", "description": "Dev-bypass injects UserClaims(id='dev-user-local', tier='pro') iff SUPABASE_JWT_SECRET.strip() in {'', 'your-jwt-secret', 'placeholder'}.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-AUTH-003", "surface": "auth", "description": "UserClaims.tier is sourced from app_metadata.tier -> user_metadata.tier -> 'free'; never from request body, query, or non-Authorization headers.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-AUTH-004", "surface": "auth", "description": "Unprotected prefixes/exact paths set is exactly {/webhooks/, /docs, /openapi.json, /redoc, /, /health, /broker/zerodha/callback, /broker/upstox/callback}.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-AUTH-005", "surface": "auth", "description": "ES256/RS256 JWKS verification precedes HS256 fallback; JWKS cache TTL is 86400s exactly.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-TIER-001", "surface": "tier", "description": "Free tier blocked from /strategies (Strategy Library Signals).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-002", "surface": "tier", "description": "Free tier blocked from /scenarios/* (Probabilistic Scenarios).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-003", "surface": "tier", "description": "Free tier blocked from /risk/* (Risk Decomposition + Sizing).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-004", "surface": "tier", "description": "Free tier blocked from /mirror/*.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-005", "surface": "tier", "description": "Free tier blocked from /coach/*.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-006", "surface": "tier", "description": "Free tier blocked from /journal/*.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-007", "surface": "tier", "description": "Free tier blocked from F&O passive info (Pro+ only).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-008", "surface": "tier", "description": "Free and Pro tiers blocked from Calibrated ML Predictions (/predict/*, /targeted/*) — Pro+ only.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-CHAT", "surface": "tier", "description": "FREE_TRIAL_LIMIT=3 restricts only NEW chat sessions; existing session_id continues regardless of tier.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-TIER-MONTHLY-CAP", "surface": "tier", "description": "Free-tier >=50 sessions/month routes chat orchestrator to claude-haiku-4-5-20251001 (load-bearing model id).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-BROKER-001", "surface": "broker", "description": "ZerodhaTokenVault.store writes nonce(12)||ciphertext via AES-256-GCM; raw on-disk access_token_enc != plaintext token bytes.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-002", "surface": "broker", "description": "Missing/invalid VAULT_DEV_KEY (or SQLCIPHER_KEY dev fallback) surfaces a typed error, never silent unencrypted write.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-003", "surface": "broker", "description": "Postback handler verifies HMAC sha256(order_id + timestamp + api_secret); missing secret fails closed.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-004", "surface": "broker", "description": "Postback replay protected by (user_id, broker_order_id, source='postback') uniqueness.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-005", "surface": "broker", "description": "Absent kite_user_id -> Supabase user_id mapping rejects the postback (4xx), not 500.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-006", "surface": "broker", "description": "OAuth CSRF state stored via Redis (10-min TTL) with in-process dict fallback; replayed/missing state rejected with 4xx.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-007", "surface": "broker", "description": "Typed Kite token-expiry detection returns structured {error_code: 'token_expired'} payload, never bare 500.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-BROKER-008", "surface": "broker", "description": "Broker rate limiter caps Zerodha calls at 3 req/sec (process-level token bucket).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-LLM-001", "surface": "llm", "description": "All 22 imperative regex patterns (15 English + 7 Hinglish + 3 Devanagari) in _IMPERATIVE_PATTERNS block matching responses.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-002", "surface": "llm", "description": "On imperative match, guard regenerates at most once (temperature=0.7) then falls back to _TEMPLATE_FALLBACK.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-003", "surface": "llm", "description": "Per-claim numerical audit holds within 5% relative tolerance; hedge tokens exempt; zero NOT auto-exempt (F-001 fix).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-004", "surface": "llm", "description": "_DATE_PATTERN strips ISO timestamps before number extraction (YYYY-MM-DD[THH:MM[:SS][TZ]]).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-005", "surface": "llm", "description": "Disclaimer footer (_DISCLAIMER) unconditionally appended to every guard return path.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-006", "surface": "llm", "description": "guard(response=None, ...) returns _TEMPLATE_FALLBACK + _DISCLAIMER (graceful degradation).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-007", "surface": "llm", "description": "Citation audit: any [src:X] inline citation must reference a known chunk_id from context_chunks; failing sentences surfaced to caller.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-008", "surface": "llm", "description": "META: every callsite of claude_provider.complete/.acomplete/.complete_with_tools is wrapped by output_guard.guard(). No bare LLM emissions reach a user.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-LLM-009", "surface": "llm", "description": "Assistant orchestrator agentic loop terminates within max_rounds=10; unknown tool name or malformed tool args becomes structured error, not crash.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-MONEY-001", "surface": "money", "description": "Tax-lot ledger: sum(open_lot_quantities) == net_holdings after any random sequence of {buy, sell, split, dividend, bonus}.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-002", "surface": "money", "description": "XIRR with all-zero cashflows returns a documented sentinel (0 or None); never raises.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-003", "surface": "money", "description": "XIRR sign: pure-loss series -> negative; pure-gain -> positive; net-zero -> +/- epsilon.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-004", "surface": "money", "description": "position_sizer.size_* result never exceeds account_size * max_risk_pct; zero ATR returns no_trade sentinel (no divide-by-zero).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-005", "surface": "money", "description": "Rebalance plan target weights sum to 1.0 +/- 1e-6.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-006", "surface": "money", "description": "Mirror attribution: beta + selection + charges + timing reconciles to total XIRR within 1.5% absolute; corp-action positions excluded from components but kept in XIRR.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-007", "surface": "money", "description": "LTCG harvest never recommends a lot under the 365-day LTCG window without flagging the STCG penalty.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-MONEY-008", "surface": "money", "description": "Portfolio overview fan-collect: missing sub-source -> field is None / stale=true; never raises a 500.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-ML-001", "surface": "ml", "description": "Promotion gate 1 meets_threshold: dir_acc >= horizon_threshold AND dir_acc >= PROMOTION_ABSOLUTE_ACC_FLOOR (=0.55).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-002", "surface": "ml", "description": "Promotion gate 2 beats_previous: True when no non-quarantined baseline exists, else strict > previous.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-003", "surface": "ml", "description": "Promotion gate 3 fit_healthy: fit_status == 'healthy'.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-004", "surface": "ml", "description": "Promotion gate 4 beats_baseline: baseline_margin >= PROMOTION_BASELINE_MARGIN (=0.02).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-005", "surface": "ml", "description": "Promotion gate 5 stable_val_test: |val_acc - test_acc| <= PROMOTION_MAX_VAL_TEST_GAP (=0.15).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-006", "surface": "ml", "description": "Promotion gate 6 walkforward_pass: wf_gate_pass is not False (True or None passes).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-007", "surface": "ml", "description": "_effective_version=None -> NO_TRADE response with quarantine reason surfaced.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-008", "surface": "ml", "description": "leakage_guard.check_no_future_features flags every column matching TARGET_PAT and SUSPICIOUS_NAME_PAT (case-insensitive); raises ValueError when raise_on_fail=True; 7 forbidden patterns covered.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-009", "surface": "ml", "description": "News/macro features lagged >=1 trading day before training use (build_macro_features shift(1)).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-ML-010", "surface": "ml", "description": "dir_acc_val registry field stores TEST accuracy (naming-lie preserved). Tests read dir_acc_test instead.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+
+    { "id": "INV-DB-001", "surface": "db", "description": "All app DB access resolves to storage/stoxy.db (single canonical path).", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-DB-002", "surface": "db", "description": "Every connection-open path applies PRAGMA journal_mode=WAL, synchronous=NORMAL, foreign_keys=ON.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-DB-003", "surface": "db", "description": "Migrations runner is idempotent and tolerates the intentional 0007 gap; applies 0001-0006, 0008-0016.", "test_id": null, "last_pass": null, "consecutive_passes": 0 },
+    { "id": "INV-DB-004", "surface": "db", "description": "Every test uses an isolated temp DB; the real storage/stoxy.db mtime is unchanged across the suite.", "test_id": null, "last_pass": null, "consecutive_passes": 0 }
+  ],
+  "known_flakes": [],
+  "open_bugs": [],
+  "known_issues_seen": [],
+  "fix_history": [],
+  "coverage_history": [
+    {
+      "date": "2026-05-28",
+      "invariants_pct": 0.0,
+      "by_surface": {
+        "auth": 0.0,
+        "broker": 0.0,
+        "llm": 0.0,
+        "money": 0.0,
+        "ml": 0.0,
+        "api": 0.0,
+        "dashboard": 0.0,
+        "tier": 0.0,
+        "db": 0.0
+      }
+    }
+  ],
+  "compaction_handoff": {
+    "last_qa_action": "Stage 3.2-A foundation fleshing complete — all 12 fixtures real, fake servers implemented, 5 fixture parquets generated, 10 existing tests categorised with markers. Pytest 215/215.",
+    "next_qa_action": "Stage 3.2-B — build tests/invariants/ (7 files: auth/tier/broker/LLM/money/ML/DB). Token quota hit 2026-05-28; retry after 04:40 IST reset.",
+    "open_critical_bugs": []
+  }
+}

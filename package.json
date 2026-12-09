@@ -1,0 +1,27 @@
+{
+  "name": "stoxy-model-training",
+  "version": "1.0.0",
+  "description": "> **Note:**   > News, fundamentals, and corporate actions/insider data are currently not included in this repository/training.   > These features will be added in future releases as we train additional models and scale the project. > To get the zerodha access Token , run below in terminal python3 core/zerodha_generate_token.py >Then Login through the URL given in response and paste the request Token to get the access Token , and then paste the access token in .env file. This needs to be done on daily basis.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arana1225/stoxy-model-training.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/arana1225/stoxy-model-training/issues"
+  },
+  "homepage": "https://github.com/arana1225/stoxy-model-training#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1"
+  }
+}

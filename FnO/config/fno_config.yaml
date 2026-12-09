@@ -1,0 +1,45 @@
+# symbols:
+#   - NIFTY24JUNFUT
+#   - BANKNIFTY24JUNFUT
+#   - RELIANCE24JUNFUT
+#   # Add more F&O symbols as needed
+intervals:
+  - "15minute"
+  - "day"
+date_range:
+  from: "2022-01-01"
+  to: "2024-06-01"
+# Paths can be adjusted as per infra
+output_dir: "fno/outputs/"
+master_csv_path: "NSE_FO.csv"
+underlyings: [] 
+# New toggle: choose either "aggregated" or "granular"
+feature_type: "aggregated"     # or "granular"
+xgb_direction_params:
+  max_depth: 6
+  eta: 0.1
+  objective: "binary:logistic"
+  eval_metric: "logloss"
+  verbosity: 1
+
+xgb_direction_rounds: 100
+
+
+# Hyperparameters for RandomForest used in volatility training
+rf_volatility_params:
+  n_estimators: 150
+  max_depth: 10
+  random_state: 42
+
+# for strategy training
+strategy_thresholds:
+  direction_high: 0.6
+  direction_low:  0.4
+  vol_regimes:
+    - low
+    - high
+# for sentimnent
+sentiment:
+  enabled:     true
+  model:       text-embedding-ada-002
+  max_workers: 5

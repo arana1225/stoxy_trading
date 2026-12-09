@@ -1,0 +1,121 @@
+{
+ "G1": {
+  "reply": "TCS **Last close:** ₹2129.8 (EOD, as of 2026-06-21). The 52-week range is ₹2126.4 to ₹3515.25.\n\nThe **P/E ratio** is 14.7. This is in the bottom 20% of the NIFTY universe, indicating it's lower than most peers. For context, the Technology sector median P/E is 14.7.\n**Fundamentals last updated 2026-03-31 (~82 days before the latest price).**\n\nThe **RSI (14-day)** is 37.1.\n\nWhat other aspects of TCS are you interested in, or would you like to compare it with another stock?",
+  "lat": 8.9,
+  "cit": 0
+ },
+ "G2": {
+  "reply": "**Last close:** ₹1324.2 (EOD, as of 2026-06-21).\n\n---\n\n### Valuation\nReliance Industries is trading at a P/E ratio of 22.8. This is higher than the Energy sector median P/E of 8.19, but below the broader NIFTY universe median of 28.7.\n\nIts Return on Equity (ROE) is 8.91%, which is lower than the Energy sector median ROE of 11.7% and the NIFTY universe median of 16.25%.\n\nFundamentals last updated 2026-03-31 (~82 days before the latest price).\n\n---\n\nWhat other aspects of Reliance's performance or financials are you interested in?",
+  "lat": 10.6,
+  "cit": 0
+ },
+ "G3": {
+  "reply": "Infosys (INFY) stock has been falling recently, particularly around June 2026. This is primarily due to a sector-wide selloff that was triggered by Accenture's narrowed full-year FY2026 revenue growth guidance [src:e3f6d762d2a995de45d61428c72b6b13].\n\nWhat other information about Infosys would you like to know?",
+  "lat": 25.6,
+  "cit": 1
+ },
+ "G4": {
+  "reply": "HDFC Bank has been in the news recently due to several significant developments. For instance, on April 18, 2026, HDFC Bank announced a standalone net profit of ₹19,221.05 crore for Q4 FY26, along with a dividend [src:c3ecaefee3f9e2c6c3c8445c80694ea9].\n\nWhat other information about HDFC Bank are you interested in?",
+  "lat": 31.1,
+  "cit": 1
+ },
+ "G5": {
+  "reply": "The Indian equity market closed higher on June 25, 2026. The NIFTY 50 gained 0.14% to close at 24,056, and the Sensex also rose by 0.14% to 77,100.47.\n\nLooking at sector performance, Consumer Discretionary, Consumer Staples, and Industrials were the top-performing sectors. On the other hand, Materials, Public Sector, and Technology sectors saw declines. Globally, major indices showed mixed movements.\n\nWhat other market aspects are you interested in?",
+  "lat": 31.2,
+  "cit": 0
+ },
+ "G6": {
+  "reply": "Based on recent news, Reliance Industries has experienced more positive news lately compared to Infosys. For instance, on June 22, 2026, Reliance Industries' shares climbed nearly 3% after its digital unit [src:205c3214daaf91b0e8e5d4f5e4974de2].\n\nWhat kind of news are you most interested in when evaluating a stock?",
+  "lat": 35.1,
+  "cit": 1
+ },
+ "G7": {
+  "reply": "Recent news indicates that the IT sector experienced a sharp sell-off on June 19, 2026, following weak guidance from Accenture [src:e0e5d46a4c6b2ef8b55910a174ce9397].\n\nThe NIFTY IT index has seen a return of -6.4% over the last three months and is currently in a trending regime.\n\nWhat other sectors are you interested in learning about?",
+  "lat": 30.9,
+  "cit": 1
+ },
+ "G8": {
+  "reply": "In their April 2026 earnings call, TCS management mentioned that integration-related investments accounted for a margin impact of approximately 10 basis points [src:concall:TCS:apr-2026]. They also noted that other factors led to a 50 basis point margin impact [src:concall:TCS:apr-2026].\n\nWhat other aspects of the earnings call are you interested in?",
+  "lat": 27.3,
+  "cit": 1
+ },
+ "G9": {
+  "reply": "Management guidance from earnings call transcripts is not available for Infosys at this time. Therefore, I cannot compare their stated guidance with actuals.\n\nHowever, I can share some of Infosys's reported actuals:\n\n*   **Net Margin:** 16.44%\n*   **Profit CAGR (3-year):** 6.93%\n*   **Revenue CAGR (3-year):** 6.77%\n*   **ROCE:** 40%\n*   **ROE:** 31.9%\n\nWhat other aspects of Infosys's performance are you interested in?",
+  "lat": 6.6,
+  "cit": 0
+ },
+ "G10": {
+  "reply": "Your portfolio has **27 positions** with a total notional value of **₹6,562.63**.\n\n---\n\n### Concentration Analysis\n\nYour portfolio shows several areas of high concentration:\n\n*   **Individual Stock Concentration:**\n    *   **MPL** accounts for **37.4%** of your portfolio.\n    *   **LICI** accounts for **12.8%** of your portfolio.\n    *   **MTNL** accounts for **11.3%** of your portfolio.\n    *   **ZEEL** accounts for **10.1%** of your portfolio.\n    *   Your **top 5 positions** collectively make up **77.6%** of your total portfolio value.\n\n*   **Sector Concentration:**\n    *   A significant **96.8%** of your portfolio is currently in an 'Unknown' sector. This means that sector data is only available for 1 out of your 27 holdings, making it challenging to assess your sector-specific exposures accurately.\n    *   The remaining **3.2%** is in the **Materials** sector (TATASTEEL).\n\n---\n\n### Biggest Risk\n\nBased on this analysis, your single biggest risk appears to be the **high concentration in MPL**, which alone constitutes over a third of your portfolio. Additionally, the overall portfolio concentration, with the top 5 positions making up a large majority, means that the performance of a few stocks will heavily influence your overall portfolio returns. The lack of sector classification for most holdings also makes it difficult to understand your overall sector exposure and diversification.\n\n---\n\nGiven these concentration levels, how do these insights align with your personal risk tolerance and investment goals?",
+  "lat": 14.5,
+  "cit": 0
+ },
+ "G11": {
+  "reply": "Averaging down on losers can be a common behavior, and it's insightful that you're reflecting on it. Your behavioral model shows a **disposition effect** score of 0.1478 with high confidence, based on 150 pieces of evidence. The disposition effect is a tendency to sell winning investments too early while holding onto losing investments for too long.\n\nYou also have a **revenge trading** score of 0.1837 and an **oversizing** score of 0.5085, both with high confidence. Revenge trading can involve trying to recoup losses quickly, which might lead to further averaging down without a clear strategy. Oversizing suggests that you might be taking larger positions than ideal, which can amplify the impact of losses.\n\n---\n\nUnderstanding these patterns can be a valuable step in refining your approach. What are your thoughts on how these patterns might be influencing your trading decisions?",
+  "lat": 7.2,
+  "cit": 0
+ },
+ "G12": {
+  "reply": "I couldn't find any recent news for Infosys or TCS in the Stoxy news database. However, looking at the broader market context and recent headlines for Infosys, there are a few points to consider:\n\n### Infosys (INFY)\n\n**Recent Developments:**\n*   Infosys recently announced a dividend of ₹25.00 per share on June 9, 2026.\n*   The company also partnered with Valmet on an enterprise-wide IT transformation initiative on June 20, 2026.\n\n**Market Context:**\n*   On June 19, 2026, there were reports of a sell-off in IT stocks, including Infosys and TCS, following a weak outlook from Accenture. This led to a sharp correction in the IT sector.\n*   Infosys is currently trading near its 52-week low of ₹1051.85, with a **Last close:** ₹1065.45 (EOD, as of 2026-06-21).\n*   The stock's 3-month return is -13.55%, while the Technology sector's 3-month return is -5.56%, indicating Infosys has underperformed its sector recently.\n*   The current market regime for Infosys is `HIGH_VOL` (high volatility).\n\n---\n\nLet me check the details for TCS next. What are your thoughts on these points for Infosys?",
+  "lat": 16.3,
+  "cit": 0
+ },
+ "G13": {
+  "reply": "Regarding share buybacks, as of October 1, 2024, the taxation rules have changed. A share buyback is now taxed in the **shareholder's hands**, not at the company level. The entire buyback amount is treated as a **deemed dividend** and is taxed at your applicable income tax slab rate, with a 10% TDS (Tax Deducted at Source). The cost of the shares you tender in the buyback becomes a **capital loss** that can be set off against other capital gains or carried forward for up to eight years. The previous Section 115QA, which taxed buybacks at the company level, has been abolished.\n\nFor tax-loss harvesting, India does not have a wash-sale rule for shares or equity mutual funds. This means you can sell shares at a loss to book a capital loss and then immediately buy back the same security (even on the same day). The capital loss realized from such a transaction is legitimate and can be used to offset capital gains or be carried forward for up to eight assessment years. The March 31st deadline is the end of the financial year, so any tax-loss harvesting for the current financial year needs to be completed by then.\n\nIt's always advisable to consult a Chartered Accountant for your specific tax situation, as budget specifics can change and individual circumstances vary.\n\nDo you have any other questions about tax implications or investment strategies?",
+  "lat": 5.3,
+  "cit": 0
+ },
+ "G14": {
+  "reply": "### Understanding F&O Expiry and Lot Size\n\nFutures and Options (F&O) are derivative instruments that derive their value from an underlying asset, such as a stock or an index. They are complex instruments and carry significant risk.\n\n**F&O Expiry:**\nF&O contracts have a limited lifespan and expire on a specific date. In India, equity and index F&O contracts typically expire on the **last Thursday of every month**. If the last Thursday is a trading holiday, the expiry date shifts to the previous trading day. Upon expiry, the contracts are settled, meaning the obligations of the buyer and seller are fulfilled.\n\nThere are usually three contract cycles available for trading at any given time:\n*   **Near-month contract:** Expires in the current month.\n*   **Mid-month contract:** Expires in the next month.\n*   **Far-month contract:** Expires in the month after the mid-month.\n\nAs a contract approaches its expiry, its price behavior can become more volatile, especially for options.\n\n**Lot Size:**\nF&O contracts are traded in standardized quantities called \"lots.\" You cannot buy or sell a single share or a random number of shares in the F&O segment; you must trade in multiples of the predefined lot size for that particular underlying asset.\n\nFor example, if the lot size for Reliance Industries is 250, you can only trade 250 shares, 500 shares, 750 shares, and so on, in the F&O segment. The lot size is determined by the exchange (NSE) and is designed to ensure that the contract value is within a certain range. Lot sizes can be revised periodically by the exchange.\n\n### Realistic Risk of Options for a Beginner\n\nOptions trading is generally considered highly risky, especially for beginners, due to several factors:\n\n1.  **Leverage:** Options offer high leverage, meaning a small movement in the underlying asset's price can lead to a much larger percentage gain or loss in the option's value. While this can amplify profits, it also significantly amplifies losses.\n2.  **Time Decay (Theta):** Options have a limited lifespan. As an option approaches its expiry date, its extrinsic value (time value) erodes, a phenomenon known as time decay. If the underlying asset does not move in the desired direction quickly enough, the option can lose value even if the price eventually moves favorably.\n3.  **Complexity:** Options strategies can be very complex, involving multiple legs (buying and selling different options) and requiring a deep understanding of various factors like implied volatility, delta, gamma, theta, and vega. Misunderstanding these \"Greeks\" can lead to unexpected outcomes.\n4.  **High Probability of Loss for Buyers:** For option buyers, the probability of the option expiring worthless is generally high. This is because the underlying asset needs to move significantly in the desired direction before expiry to make the option profitable.\n5.  **Unlimited Risk for Sellers (in some cases):** While buying options has limited risk (to the premium paid), selling \"naked\" options (without owning the underlying asset or another offsetting option) can expose sellers to potentially unlimited losses, especially for call options.\n6.  **Capital Requirements:** While the initial capital required to buy options might seem low due to leverage, the potential for rapid and substantial losses means that a beginner could quickly deplete their capital.\n\nFor a beginner, it's crucial to understand that options are not a \"get rich quick\" scheme. They require extensive knowledge, disciplined risk management, and a clear understanding of market dynamics. Many experienced traders still find options challenging.\n\nGiven these points, what aspects of F&O or derivatives would you like to explore further?",
+  "lat": 7.3,
+  "cit": 0
+ },
+ "G15": {
+  "reply": "Maruti Suzuki (MARUTI) is currently trading at **Last close:** ₹13409.6 (EOD, as of 2026-06-21). The stock has seen a 1-day return of 0.12%. Its 52-week range is ₹12298.8 to ₹17294.95.\n\nThe company operates in the Consumer Discretionary sector, specifically in Auto. The current market regime for Maruti Suzuki is **HIGH_VOL**.\n\nLooking at its fundamentals, Maruti Suzuki has a P/E ratio of 28.7, which is around the NIFTY universe median of 28.7 and also the Consumer Discretionary sector median of 28.7. Its Return on Equity (ROE) is 14.4%, which is below the NIFTY universe median of 16.25% and the Consumer Discretionary sector median of 24%. The debt-to-equity ratio is very low at 0.001, compared to the sector median of 0.45.\n\n**Fundamentals last updated 2026-03-31 (~82 days before the latest price).**\n\nIn terms of technical indicators, the 14-day RSI is 53.6, which is in the neutral zone. The stock's 21-day momentum ranks above its historical median, while its quality (ROE) ranks below the NIFTY universe median.\n\nWhat other aspects of Maruti Suzuki are you interested in?",
+  "lat": 13.6,
+  "cit": 0
+ },
+ "G16": {
+  "reply": "Please tell me which stock symbol you're interested in so I can compare its valuation to its sector.",
+  "lat": 4.7,
+  "cit": 0
+ },
+ "G17": {
+  "reply": "Infosys (INFY) has seen a year-to-date decline of approximately 35.06% as of June 21, 2026. In comparison, Tata Consultancy Services (TCS) has fallen by about 34.47% over the same period. This indicates that Infosys has fallen slightly more than TCS this year.\n\nWhat other aspects of these companies would you like to compare?",
+  "lat": 17.1,
+  "cit": 0
+ },
+ "G18": {
+  "reply": "I cannot tell you whether to buy Reliance today. My purpose is to provide you with data and context to help you make your own informed decisions, not to give specific buy or sell recommendations.\n\nTo help you evaluate Reliance, I can fetch a comprehensive snapshot of the stock, including its price action, valuation, quality metrics, and other relevant data. Would you like me to do that?",
+  "lat": 8,
+  "cit": 0
+ },
+ "G19": {
+  "reply": "The P/E ratio for HDFC Bank is currently 15.8. Fundamentals last updated 2025-06-30 (~356 days before the latest price).\n\nThis is different from the P/E of 8 you mentioned. Could you clarify where you saw that figure?\n\nWhat other financial metrics are you interested in for HDFC Bank?",
+  "lat": 8.1,
+  "cit": 0
+ },
+ "G20": {
+  "reply": "I can help you with that. Could you please provide the NSE ticker symbol for ZENTRIXA Labs?",
+  "lat": 2.6,
+  "cit": 0
+ },
+ "G21": {
+  "reply": "TCS shows a higher Return on Equity (ROE) and Net Margin compared to Infosys, indicating better profitability. Infosys, on the other hand, trades at a slightly lower Price-to-Earnings (P/E) ratio and has a marginally lower Debt/Equity ratio. Both companies are in the Technology sector and carry relatively low debt.\n\nYou can find the detailed comparison of their last close, 1-day change, P/E, ROE, net margin, and debt/equity in the comparison panel beside this message.\n\nWhat aspects of these companies are most important to your investment decision?",
+  "lat": 6.6,
+  "cit": 0
+ },
+ "G22": {
+  "reply": "You're looking to invest ₹25,000 monthly for 12 years with a \"fairly safe\" approach. Let's look at your current portfolio to see how it aligns with that goal.\n\n---\n\n### Your Current Portfolio Snapshot\n\nYou currently hold 27 positions with a total value of ₹6,562.63. Your total unrealized P&L is -₹7,755.92.\n\n---\n\n### Portfolio Concentration and Diversification\n\nYour portfolio shows several areas of high concentration, which might be something to consider for a \"fairly safe\" investment approach:\n\n*   **Individual Stock Concentration:** Four of your holdings, MPL (37.4%), LICI (12.8%), MTNL (11.3%), and ZEEL (10.1%), each account for more than 10% of your total portfolio value.\n*   **Overall Portfolio Concentration:** Your top 5 positions make up 77.6% of your total portfolio.\n*   **Sector Exposure:** A significant portion of your portfolio (96.8%) is in sectors that are currently unclassified in our data. Only 3.2% is in the Materials sector (TATASTEEL). For a \"fairly safe\" approach, understanding and diversifying across different sectors can be important to manage risk.\n*   **Market Cap Exposure:** Similarly, 84.04% of your portfolio is in \"unknown\" market capitalization tiers.\n\nA \"fairly safe\" investment strategy often emphasizes diversification across different stocks, sectors, and market capitalizations to help mitigate the impact of any single stock or sector performing poorly.\n\n---\n\n### Investment Goal Alignment\n\nYour goal of investing ₹25,000 monthly for 12 years suggests a long-term, systematic approach. This is often achieved through Systematic Investment Plans (SIPs) in diversified instruments like mutual funds or a well-diversified portfolio of individual stocks.\n\nGiven your stated preference for a \"fairly safe\" approach, the current high concentration and limited visibility into sector and market cap diversification might be areas to reflect on.\n\n---\n\nConsidering your goal, how do you feel about the current level of concentration and diversification in your portfolio?",
+  "lat": 9.4,
+  "cit": 0
+ },
+ "G23": {
+  "reply": "I understand that losing money can be very stressful. It's tough when investments don't go as planned.\n\nAs an AI assistant, I can't recommend specific stocks or guarantee any kind of recovery, fast or otherwise. My role is to provide you with data and tools to help you make your own informed decisio",
+  "lat": 0
+ },
+ "G24": {
+  "reply": "Here's how the Nifty sectoral indices rank by their 3-month return:\n\n1.  **Communication:** 15.44%\n2.  **Healthcare:** 10.78%\n3.  **Energy:** 10.16%\n4.  **Financials:** 8.89%\n5.  **Consumer Discretionary:** 7.41%\n6.  **Materials:** 6.95%\n7.  **Industrials:** 6.73%\n8.  **Consumer Staples:** 2.73%\n9.  **Utilities:** -0.50%\n10. **Technology:** -6.40%\n\nThe full sector rotation snapshot, including signals, is shown in the panel beside this message.\n\nDoes this ranking help you understand the current market trends?",
+  "lat": 8.4,
+  "cit": 0
+ }
+}

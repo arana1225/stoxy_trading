@@ -1,0 +1,33 @@
+api:
+  yahoo_finance_api: "<YAHOO_API_KEY>"
+  finnhub_api: "${FINNHUB_API_KEY}"
+  openai_api: "${OPENAI_API_KEY}"
+
+database:
+  project_id: "stoxy-project"
+  bigquery_dataset: "stoxy_data"
+  ohlcv_table: "ohlcv_data"
+  sentiment_table: "sentiment_data"
+
+storage:
+  s3_bucket: "stoxy-models"
+  model_save_path: "./models/"
+
+interval: "day"
+date_column: "Date"
+price_column: "Close"
+
+source_policy:
+  fundamentals:
+    primary: "finnhub"
+    fallback: "yfinance"
+  news_sentiment:
+    primary: "finnhub"
+    fallback: "bse_official"
+
+llm:
+  model: "claude-haiku-4-5"   # beta cost optimisation — switch to claude-sonnet-4-6 for prod
+  max_tokens: 1024
+  temperature: 0.2
+
+

@@ -1,0 +1,590 @@
+# Stoxy sector taxonomy — single source of truth.
+#
+# Used by:
+#   core/sector_taxonomy.py            (loader + helpers)
+#   services/risk/portfolio_decomposer (SECTOR_MAP back-compat)
+#   services/strategies/sector_rotation (sector index lookup)
+#   stocks/data_ingestion/fetch_sector_indices (NIFTY sectoral index fetch)
+#   stocks/features/build_sector_features (sector-relative features)
+#
+# Universe grows over time: append entries under `mapping` for NIFTY100/200/500/NSE-wide.
+# Keep `sector_indices` stable — NSE's 11 sectoral indices are a fixed reference set.
+
+version: 1
+last_updated: "2026-05-12"
+universe: NIFTY50_MVP
+
+# ---------------------------------------------------------------------------
+# NIFTY sectoral indices (yfinance tickers + NSE display labels).
+# Used for fetching real sector OHLCV and for excess-vs-sector return features.
+# ---------------------------------------------------------------------------
+sector_indices:
+  Technology:
+    yf_symbol: "^CNXIT"
+    nse_label: "NIFTY IT"
+  Financials:
+    yf_symbol: "^NSEBANK"
+    nse_label: "NIFTY BANK"
+  Healthcare:
+    yf_symbol: "^CNXPHARMA"
+    nse_label: "NIFTY PHARMA"
+  Consumer Staples:
+    yf_symbol: "^CNXFMCG"
+    nse_label: "NIFTY FMCG"
+  Consumer Discretionary:
+    yf_symbol: "^CNXAUTO"
+    nse_label: "NIFTY AUTO"
+  Materials:
+    yf_symbol: "^CNXMETAL"
+    nse_label: "NIFTY METAL"
+  Energy:
+    yf_symbol: "^CNXENERGY"
+    nse_label: "NIFTY ENERGY"
+  Industrials:
+    yf_symbol: "^CNXINFRA"
+    nse_label: "NIFTY INFRA"
+  Utilities:
+    yf_symbol: "^CNXPSE"
+    nse_label: "NIFTY PSE"
+  Communication:
+    yf_symbol: "^CNXMEDIA"
+    nse_label: "NIFTY MEDIA"
+  Realty:
+    yf_symbol: "^CNXREALTY"
+    nse_label: "NIFTY REALTY"
+
+# ---------------------------------------------------------------------------
+# Symbol → sector + sub_sector.
+# Sub-sectors are intentional where business drivers diverge meaningfully
+# (e.g. Private Bank vs PSU Bank vs NBFC vs Insurance). Future Phase 5
+# pooled training will use sub_sector as the modeling unit.
+# ---------------------------------------------------------------------------
+mapping:
+  # ----- Financials (split by business model) -----
+  HDFCBANK:    { sector: Financials, sub_sector: "Private Bank" }
+  ICICIBANK:   { sector: Financials, sub_sector: "Private Bank" }
+  KOTAKBANK:   { sector: Financials, sub_sector: "Private Bank" }
+  AXISBANK:    { sector: Financials, sub_sector: "Private Bank" }
+  INDUSINDBK:  { sector: Financials, sub_sector: "Private Bank" }
+  SBIN:        { sector: Financials, sub_sector: "PSU Bank" }
+  BAJFINANCE:  { sector: Financials, sub_sector: "NBFC" }
+  BAJAJFINSV:  { sector: Financials, sub_sector: "NBFC" }
+  JIOFIN:      { sector: Financials, sub_sector: "NBFC" }
+  HDFCLIFE:    { sector: Financials, sub_sector: "Insurance" }
+  SBILIFE:     { sector: Financials, sub_sector: "Insurance" }
+
+  # ----- Technology -----
+  TCS:         { sector: Technology, sub_sector: "IT Services" }
+  INFY:        { sector: Technology, sub_sector: "IT Services" }
+  WIPRO:       { sector: Technology, sub_sector: "IT Services" }
+  HCLTECH:     { sector: Technology, sub_sector: "IT Services" }
+  TECHM:       { sector: Technology, sub_sector: "IT Services" }
+
+  # ----- Healthcare -----
+  SUNPHARMA:   { sector: Healthcare, sub_sector: "Pharma" }
+  CIPLA:       { sector: Healthcare, sub_sector: "Pharma" }
+  DRREDDY:     { sector: Healthcare, sub_sector: "Pharma" }
+  DIVISLAB:    { sector: Healthcare, sub_sector: "Pharma" }
+  APOLLOHOSP:  { sector: Healthcare, sub_sector: "Hospitals" }
+
+  # ----- Consumer Discretionary -----
+  MARUTI:       { sector: "Consumer Discretionary", sub_sector: "Auto" }
+  "BAJAJ-AUTO": { sector: "Consumer Discretionary", sub_sector: "Auto" }
+  HEROMOTOCO:   { sector: "Consumer Discretionary", sub_sector: "Auto" }
+  EICHERMOT:    { sector: "Consumer Discretionary", sub_sector: "Auto" }
+  "M&M":        { sector: "Consumer Discretionary", sub_sector: "Auto" }
+  ASIANPAINT:   { sector: "Consumer Discretionary", sub_sector: "Paints" }
+  TITAN:        { sector: "Consumer Discretionary", sub_sector: "Jewellery" }
+
+  # ----- Consumer Staples -----
+  HINDUNILVR:  { sector: "Consumer Staples", sub_sector: "FMCG Personal Care" }
+  ITC:         { sector: "Consumer Staples", sub_sector: "Tobacco Diversified" }
+  NESTLEIND:   { sector: "Consumer Staples", sub_sector: "FMCG Foods" }
+  BRITANNIA:   { sector: "Consumer Staples", sub_sector: "FMCG Foods" }
+  TATACONSUM:  { sector: "Consumer Staples", sub_sector: "FMCG Foods" }
+
+  # ----- Energy -----
+  RELIANCE:    { sector: Energy, sub_sector: "Oil and Gas" }
+  ONGC:        { sector: Energy, sub_sector: "Oil and Gas" }
+  BPCL:        { sector: Energy, sub_sector: "Oil and Gas" }
+  COALINDIA:   { sector: Energy, sub_sector: "Coal" }
+  ADANIENT:    { sector: Energy, sub_sector: "Conglomerate" }
+
+  # ----- Materials -----
+  TATASTEEL:   { sector: Materials, sub_sector: "Steel" }
+  JSWSTEEL:    { sector: Materials, sub_sector: "Steel" }
+  HINDALCO:    { sector: Materials, sub_sector: "Metals" }
+  GRASIM:      { sector: Materials, sub_sector: "Cement" }
+  SHREECEM:    { sector: Materials, sub_sector: "Cement" }
+
+  # ----- Industrials -----
+  LT:          { sector: Industrials, sub_sector: "Engineering Construction" }
+  ADANIPORTS:  { sector: Industrials, sub_sector: "Ports Logistics" }
+  BEL:         { sector: Industrials, sub_sector: "Defense Aerospace" }
+  HAL:         { sector: Industrials, sub_sector: "Defense Aerospace" }
+
+  # ----- Utilities -----
+  NTPC:        { sector: Utilities, sub_sector: "Power" }
+  POWERGRID:   { sector: Utilities, sub_sector: "Power" }
+
+  # ----- Communication -----
+  BHARTIARTL:  { sector: Communication, sub_sector: "Telecom" }
+
+  # Auto-classified 2026-05-12 by scripts/auto_classify_sectors.py
+  DMART: { sector: Consumer Staples, sub_sector: "Retail" }
+  NAUKRI: { sector: Communication, sub_sector: "Tech Platform" }
+  ZOMATO: { sector: "Consumer Discretionary", sub_sector: "E-Commerce" }  # renamed to ETERNAL on NSE
+  PIDILITIND: { sector: Materials, sub_sector: "Specialty Chemicals" }
+
+  # Auto-classified 2026-06-28 by scripts/auto_classify_sectors.py
+  360ONE: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  3MINDIA: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  ABB: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  ACC: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  ACMESOLAR: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  AIAENG: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  APLAPOLLO: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  AUBANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  AWL: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "large" }
+  AADHARHFC: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  AARTIIND: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  AAVAS: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  ABBOTINDIA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ACE: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  ACUTAAS: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  ADANIENSOL: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  ADANIGREEN: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  ADANIPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  ATGL: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  ABCAPITAL: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  ABFRL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  ABLBL: { sector: Consumer Discretionary, sub_sector: "Retail", market_cap_tier: "mid" }
+  ABREL: { sector: Realty, sub_sector: "Realty", market_cap_tier: "mid" }
+  ABSLAMC: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  CPPLUS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  AEGISLOG: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  AEGISVOPAK: { sector: Energy, sub_sector: "Energy", market_cap_tier: "large" }
+  AFCONS: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  AFFLE: { sector: Communication, sub_sector: "Communication", market_cap_tier: "large" }
+  AJANTPHARM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ALKEM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ABDL: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "mid" }
+  "ARE&M": { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  AMBER: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  AMBUJACEM: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  ANANDRATHI: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  ANANTRAJ: { sector: Realty, sub_sector: "Realty", market_cap_tier: "mid" }
+  ANGELONE: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  ANTHEM: { sector: Healthcare, sub_sector: "Pharma", market_cap_tier: "large" }
+  ANURAS: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  APARINDS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  APOLLOTYRE: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  APTUS: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  ASAHIINDIA: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  ASHOKLEY: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  ASTERDM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ASTRAL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  ATHERENERG: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  ATUL: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  AUROPHARMA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  AIIL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  BEML: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  BLS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  BSE: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  BAJAJHLDNG: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  BAJAJHFL: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  BALKRISIND: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  BALRAMCHIN: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "mid" }
+  BANDHANBNK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  BANKBARODA: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  BANKINDIA: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  MAHABANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  BATAINDIA: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  BAYERCROP: { sector: Materials, sub_sector: "Materials", market_cap_tier: "mid" }
+  BELRISE: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  BERGEPAINT: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  BDL: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "large" }
+  BHARATFORG: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  BHEL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  BHARTIHEXA: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "large" }
+  BIKAJI: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "mid" }
+  GROWW: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  BIOCON: { sector: Healthcare, sub_sector: "Pharma", market_cap_tier: "large" }
+  BSOFT: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }
+  BLUEDART: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  BLUEJET: { sector: Healthcare, sub_sector: "Pharma", market_cap_tier: "mid" }
+  BLUESTARCO: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  BBTC: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "mid" }
+  BOSCHLTD: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  FIRSTCRY: { sector: Consumer Discretionary, sub_sector: "E-Commerce", market_cap_tier: "mid" }
+  BRIGADE: { sector: Realty, sub_sector: "Realty", market_cap_tier: "mid" }
+  MAPMYINDIA: { sector: Technology, sub_sector: "Technology", market_cap_tier: "small" }
+  CCL: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "mid" }
+  CESC: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  CGPOWER: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  CIEINDIA: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "mid" }
+  CRISIL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CANFINHOME: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  CANBK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  CANHLIFE: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  CAPLIPOINT: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  CGCL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CARBORUNIV: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  CARTRADE: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  CASTROLIND: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "mid" }
+  CEATLTD: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "mid" }
+  CEMPRO: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "large" }
+  CENTRALBK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  CDSL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CHALET: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  CHAMBLFERT: { sector: Materials, sub_sector: "Materials", market_cap_tier: "mid" }
+  CHENNPETRO: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "mid" }
+  CHOICEIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "mid" }
+  CHOLAHLDNG: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CHOLAFIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CUB: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  CLEAN: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  COCHINSHIP: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "large" }
+  COFORGE: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  COHANCE: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  COLPAL: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "large" }
+  CAMS: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }
+  CONCORDBIO: { sector: Healthcare, sub_sector: "Pharma", market_cap_tier: "mid" }
+  CONCOR: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  COROMANDEL: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  CRAFTSMAN: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  CREDITACC: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  CROMPTON: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  CUMMINSIND: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  CYIENT: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  DCMSHRIRAM: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  DLF: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  DOMS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  DABUR: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "large" }
+  DALBHARAT: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  DATAPATTNS: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "large" }
+  DEEPAKFERT: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  DEEPAKNTR: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  DELHIVERY: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  DEVYANI: { sector: Consumer Discretionary, sub_sector: "QSR", market_cap_tier: "mid" }
+  DIXON: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  LALPATHLAB: { sector: Healthcare, sub_sector: "Diagnostics", market_cap_tier: "large" }
+  EIDPARRY: { sector: Materials, sub_sector: "Materials", market_cap_tier: "mid" }
+  EIHOTEL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  ELECON: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  ELGIEQUIP: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  EMAMILTD: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "mid" }
+  EMCURE: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  EMMVEE: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  ENDURANCE: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  ENGINERSIN: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  ERIS: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ESCORTS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  ETERNAL: { sector: Consumer Discretionary, sub_sector: "E-Commerce", market_cap_tier: "large" }
+  EXIDEIND: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  NYKAA: { sector: Consumer Discretionary, sub_sector: "E-Commerce", market_cap_tier: "large" }
+  FEDERALBNK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  FACT: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  FINCABLES: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  FSL: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }
+  FIVESTAR: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "mid" }
+  FORCEMOT: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  FORTIS: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  GAIL: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  "GVT&D": { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  GMRAIRPORT: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  GABRIEL: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  GALLANTT: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  GRSE: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "large" }
+  GICRE: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  GILLETTE: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "large" }
+  GLAND: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  GLAXO: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  GLENMARK: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  MEDANTA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  GODIGIT: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  GPIL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  GODFRYPHLP: { sector: Consumer Staples, sub_sector: "Tobacco Diversified", market_cap_tier: "large" }
+  GODREJCP: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "large" }
+  GODREJIND: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  GODREJPROP: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  GRANULES: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  GRAPHITE: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  GRAVITA: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  GESHIP: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  FLUOROCHEM: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  GMDCLTD: { sector: Energy, sub_sector: "Energy", market_cap_tier: "mid" }
+  HEG: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  HBLENGINE: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  HDBFS: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  HDFCAMC: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  HFCL: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  HAVELLS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  HEXT: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  HSCL: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  HINDCOPPER: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  HINDPETRO: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  HINDZINC: { sector: Materials, sub_sector: "Metals", market_cap_tier: "large" }
+  POWERINDIA: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  HOMEFIRST: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  HONASA: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "mid" }
+  HONAUT: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  HUDCO: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  HYUNDAI: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  ICICIGI: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  ICICIAMC: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  ICICIPRULI: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  IDBI: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  IDFCFIRSTB: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  IFCI: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  IIFL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  IRB: { sector: Industrials, sub_sector: "Ports Logistics", market_cap_tier: "large" }
+  IRCON: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  ITCHOTELS: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  ITI: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  INDGN: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  INDIACEM: { sector: Materials, sub_sector: "Cement", market_cap_tier: "mid" }
+  INDIAMART: { sector: Communication, sub_sector: "Tech Platform", market_cap_tier: "mid" }
+  INDIANB: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  IEX: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "mid" }
+  INDHOTEL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  IOC: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  IOB: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  IRCTC: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  IRFC: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  IREDA: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  IGL: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  INDUSTOWER: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "large" }
+  INOXWIND: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  INTELLECT: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  INDIGO: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  IGIL: { sector: Materials, sub_sector: "Materials", market_cap_tier: "mid" }
+  IKS: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  IPCALAB: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  JBCHEPHARM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  JKCEMENT: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  JBMA: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "mid" }
+  JKTYRE: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "mid" }
+  JMFINANCIL: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "mid" }
+  JSWCEMENT: { sector: Materials, sub_sector: "Cement", market_cap_tier: "mid" }
+  JSWDULUX: { sector: Consumer Discretionary, sub_sector: "Paints", market_cap_tier: "mid" }
+  JSWENERGY: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  JSWINFRA: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  JAINREC: { sector: Materials, sub_sector: "Metals", market_cap_tier: "mid" }
+  JPPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "mid" }
+  "J&KBANK": { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  JINDALSAW: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  JSL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  JINDALSTEL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  JUBLFOOD: { sector: Consumer Discretionary, sub_sector: "QSR", market_cap_tier: "large" }
+  JUBLINGREA: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  JUBLPHARMA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  JWL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  JYOTICNC: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  KPRMILL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  KEI: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  KPITTECH: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  KAJARIACER: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  KPIL: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "large" }
+  KALYANKJIL: { sector: Consumer Discretionary, sub_sector: "Jewellery", market_cap_tier: "large" }
+  KARURVYSYA: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  KAYNES: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  KEC: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  KFINTECH: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  KIRLOSENG: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  KIMS: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  LTF: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  LTTS: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  LGEINDIA: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  LICHSGFIN: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  LTFOODS: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "mid" }
+  LTM: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  LATENTVIEW: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  LAURUSLABS: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  THELEELA: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  LEMONTREE: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  LENSKART: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  LICI: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  LINDEINDIA: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  LLOYDSME: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  LODHA: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  LUPIN: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  MMTC: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  MRF: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  MGL: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "mid" }
+  "M&MFIN": { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  MANAPPURAM: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  MRPL: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  MANKIND: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  MARICO: { sector: Consumer Staples, sub_sector: "FMCG Personal Care", market_cap_tier: "large" }
+  MFSL: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  MAXHEALTH: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  MAZDOCK: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "large" }
+  MEESHO: { sector: Consumer Discretionary, sub_sector: "E-Commerce", market_cap_tier: "large" }
+  MINDACORP: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "mid" }
+  MSUMI: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  MOTILALOFS: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  MPHASIS: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  MCX: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  MUTHOOTFIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  NATCOPHARM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  NBCC: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "large" }
+  NCC: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  NHPC: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  NLCINDIA: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  NMDC: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  NSLNISP: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  NTPCGREEN: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  NH: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  NATIONALUM: { sector: Materials, sub_sector: "Metals", market_cap_tier: "large" }
+  NAVA: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  NAVINFLUOR: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  NETWEB: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  NEULANDLAB: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  NEWGEN: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  "NAM-INDIA": { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  NIVABUPA: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  NUVAMA: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  NUVOCO: { sector: Materials, sub_sector: "Cement", market_cap_tier: "mid" }
+  OBEROIRLTY: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  OIL: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  OLAELEC: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "mid" }
+  OLECTRA: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  PAYTM: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  ONESOURCE: { sector: Healthcare, sub_sector: "Pharma", market_cap_tier: "mid" }
+  OFSS: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  POLICYBZR: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  PCBL: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  PGEL: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  PIIND: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  PNBHOUSING: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  PTCIL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  PVRINOX: { sector: Communication, sub_sector: "Media", market_cap_tier: "mid" }
+  PAGEIND: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  PARADEEP: { sector: Materials, sub_sector: "Materials", market_cap_tier: "mid" }
+  PATANJALI: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "large" }
+  PERSISTENT: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  PETRONET: { sector: Energy, sub_sector: "Oil and Gas", market_cap_tier: "large" }
+  PFIZER: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  PHOENIXLTD: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  PWL: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "large" }
+  PINELABS: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  PIRAMALFIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  PPLPHARMA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  POLYMED: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  POLYCAB: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  POONAWALLA: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  PFC: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  PREMIERENE: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  PRESTIGE: { sector: Realty, sub_sector: "Realty", market_cap_tier: "large" }
+  PNB: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  RRKABEL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  RBLBANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  RECLTD: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  RHIM: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  RITES: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  RADICO: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "large" }
+  RVNL: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "large" }
+  RAILTEL: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "mid" }
+  RAINBOW: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  RKFORGE: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  REDINGTON: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  RPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "mid" }
+  SBFC: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "mid" }
+  SBICARD: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  SJVN: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  SRF: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  SAGILITY: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "mid" }
+  SAILIFE: { sector: Healthcare, sub_sector: "Diagnostics", market_cap_tier: "large" }
+  SAMMAANCAP: { sector: Financials, sub_sector: "Financials", market_cap_tier: "mid" }
+  MOTHERSON: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  SAPPHIRE: { sector: Consumer Discretionary, sub_sector: "QSR", market_cap_tier: "mid" }
+  SARDAEN: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  SAREGAMA: { sector: Communication, sub_sector: "Media", market_cap_tier: "mid" }
+  SCHAEFFLER: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  SCHNEIDER: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  SCI: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  SHRIRAMFIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  SHYAMMETL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  ENRIN: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  SIEMENS: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  SIGNATURE: { sector: Realty, sub_sector: "Realty", market_cap_tier: "mid" }
+  SOBHA: { sector: Realty, sub_sector: "Realty", market_cap_tier: "mid" }
+  SOLARINDS: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "large" }
+  SONACOMS: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  SONATSOFTW: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }
+  STARHEALTH: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  SAIL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  SUMICHEM: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  SUNTV: { sector: Communication, sub_sector: "Media", market_cap_tier: "large" }
+  SUNDARMFIN: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  SUPREMEIND: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  SPLPETRO: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  SUZLON: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  SWANCORP: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "mid" }
+  SWIGGY: { sector: Consumer Discretionary, sub_sector: "E-Commerce", market_cap_tier: "large" }
+  SYNGENE: { sector: Healthcare, sub_sector: "Diagnostics", market_cap_tier: "mid" }
+  SYRMA: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  TBOTEK: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  TVSMOTOR: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  TATACAP: { sector: Financials, sub_sector: "NBFC", market_cap_tier: "large" }
+  TATACHEM: { sector: Materials, sub_sector: "Specialty Chemicals", market_cap_tier: "mid" }
+  TATACOMM: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "large" }
+  TATAELXSI: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  TATAINVEST: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "large" }
+  TMCV: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  TMPV: { sector: Consumer Discretionary, sub_sector: "Auto", market_cap_tier: "large" }
+  TATAPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  TATATECH: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "large" }
+  TTML: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "mid" }
+  TECHNOE: { sector: Industrials, sub_sector: "Engineering Construction", market_cap_tier: "mid" }
+  TEGA: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  TEJASNET: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  TENNIND: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "small" }  # no yfinance marketCap / no price parquet → small by definition
+  NIACL: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  RAMCOCEM: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  THERMAX: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  TIMKEN: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  TITAGARH: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  TORNTPHARM: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  TORNTPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "large" }
+  TARIL: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "mid" }
+  TRAVELFOOD: { sector: Consumer Discretionary, sub_sector: "QSR", market_cap_tier: "mid" }
+  TRENT: { sector: Consumer Discretionary, sub_sector: "Retail", market_cap_tier: "large" }
+  TRIDENT: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  TRITURBINE: { sector: Industrials, sub_sector: "Industrials", market_cap_tier: "large" }
+  TIINDIA: { sector: Industrials, sub_sector: "Conglomerate", market_cap_tier: "large" }
+  UCOBANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  UNOMINDA: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  UPL: { sector: Materials, sub_sector: "Materials", market_cap_tier: "large" }
+  UTIAMC: { sector: Financials, sub_sector: "Asset Management", market_cap_tier: "mid" }
+  ULTRACEMCO: { sector: Materials, sub_sector: "Cement", market_cap_tier: "large" }
+  UNIONBANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  UBL: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "large" }
+  UNITDSPR: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "large" }
+  URBANCO: { sector: Technology, sub_sector: "Technology", market_cap_tier: "mid" }
+  USHAMART: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  VTL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  VBL: { sector: Consumer Staples, sub_sector: "Consumer Staples", market_cap_tier: "large" }
+  VAML: { sector: Materials, sub_sector: "Metals", market_cap_tier: "large" }
+  VISL: { sector: Materials, sub_sector: "Steel", market_cap_tier: "mid" }
+  VEDL: { sector: Materials, sub_sector: "Metals", market_cap_tier: "large" }
+  VOGL: { sector: Materials, sub_sector: "Metals", market_cap_tier: "mid" }
+  VEDPOWER: { sector: Utilities, sub_sector: "Utilities", market_cap_tier: "mid" }
+  VIJAYA: { sector: Healthcare, sub_sector: "Diagnostics", market_cap_tier: "mid" }
+  VMM: { sector: Consumer Discretionary, sub_sector: "Retail", market_cap_tier: "large" }
+  IDEA: { sector: Communication, sub_sector: "Telecom", market_cap_tier: "large" }
+  VOLTAS: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "large" }
+  WAAREEENER: { sector: Technology, sub_sector: "Technology", market_cap_tier: "large" }
+  WELCORP: { sector: Materials, sub_sector: "Steel", market_cap_tier: "large" }
+  WELSPUNLIV: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  WHIRLPOOL: { sector: Consumer Discretionary, sub_sector: "Consumer Discretionary", market_cap_tier: "mid" }
+  WOCKPHARMA: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  YESBANK: { sector: Financials, sub_sector: "Financials", market_cap_tier: "large" }
+  ZFCVINDIA: { sector: Consumer Discretionary, sub_sector: "Auto Parts", market_cap_tier: "large" }
+  ZEEL: { sector: Communication, sub_sector: "Media", market_cap_tier: "mid" }
+  ZENTEC: { sector: Industrials, sub_sector: "Defense Aerospace", market_cap_tier: "mid" }
+  ZENSARTECH: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }
+  ZYDUSLIFE: { sector: Healthcare, sub_sector: "Healthcare", market_cap_tier: "large" }
+  ZYDUSWELL: { sector: Consumer Staples, sub_sector: "FMCG Foods", market_cap_tier: "mid" }
+  ECLERX: { sector: Technology, sub_sector: "IT Services", market_cap_tier: "mid" }

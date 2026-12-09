@@ -1,0 +1,13 @@
+{
+  "run_at": "2026-06-15T15:04:38.251213+00:00",
+  "apply_mode": false,
+  "summary": {
+    "total": 50,
+    "clean": 50,
+    "flagged": 0,
+    "healed": 0,
+    "quarantined": 0
+  },
+  "anomalies": [],
+  "heal_results": []
+}

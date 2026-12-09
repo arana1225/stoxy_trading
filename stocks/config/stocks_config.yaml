@@ -1,0 +1,400 @@
+# ---------------------------------------------------------------------------
+# Stoxy Stocks (Delivery) Pipeline Configuration
+# ---------------------------------------------------------------------------
+
+# 1) TRAINING universe — model training (XGBoost/LSTM/Transformer/quantile/targeted)
+#    runs ONLY on these symbols, via core.config.get_training_symbols().
+#    The full APP universe (data fetch, feature building, coverage, digest, chat,
+#    freshness monitor) is NSE 500, config-driven from config/nse500_symbols.json
+#    via core.config.get_universe() — so scaling the app is a config change, not code.
+#    To change the training set: edit this list (or add a `training_symbols:` key,
+#    which takes precedence). To scale the app: update config/nse500_symbols.json
+#    (scripts.update_nse500_universe).
+underlyings:
+  # NIFTY50 constituents (verified May 2026, all 50 resolve via yfinance .NS)
+  - ADANIENT
+  - ADANIPORTS
+  - APOLLOHOSP
+  - ASIANPAINT
+  - AXISBANK
+  - BAJAJ-AUTO
+  - BAJAJFINSV
+  - BAJFINANCE
+  - BEL
+  - BHARTIARTL
+  - BPCL
+  - BRITANNIA
+  - CIPLA
+  - COALINDIA
+  - DIVISLAB
+  - DRREDDY
+  - EICHERMOT
+  - GRASIM
+  - HAL
+  - HCLTECH
+  - HDFCBANK
+  - HDFCLIFE
+  - HEROMOTOCO
+  - HINDALCO
+  - HINDUNILVR
+  - ICICIBANK
+  - INDUSINDBK
+  - INFY
+  - ITC
+  - JIOFIN
+  - JSWSTEEL
+  - KOTAKBANK
+  - LT
+  - M&M
+  - MARUTI
+  - NESTLEIND
+  - NTPC
+  - ONGC
+  - POWERGRID
+  - RELIANCE
+  - SBILIFE
+  - SBIN
+  - SHREECEM
+  - SUNPHARMA
+  - TATACONSUM
+  - TATASTEEL
+  - TCS
+  - TECHM
+  - TITAN
+  - WIPRO
+
+# 2) Feature granularity
+feature_type: "aggregated"   # or "granular"
+
+# 3) OHLCV fetch interval (EOD for delivery)
+interval: "day"
+
+# Path to tickers.csv (optional)
+tickers_csv: "config/tickers.csv"
+
+# Days of history to fetch (≈5y)
+history_days: 1825
+
+# 4) Historical date range (used by some fetchers/backtests)
+date_range:
+  from: "2020-01-01"
+  to:   null
+
+data_sources:
+  sample_size: 5
+  fundamentals:
+    primary: "yfinance"
+    fallback: "finnhub"
+    require_primary_ready: false
+  corporate_actions:
+    # nse_official (RSS) is bot-blocked + only ~120d; bse_official scraper returns
+    # nothing — both left empty across the universe. yfinance has full multi-year
+    # dividend + split history and resolves for all .NS tickers, so it is the
+    # reliable fallback that actually populates the data.
+    primary: "nse_official"
+    fallback: "yfinance"
+    require_primary_ready: false
+  insider_transactions:
+    primary: "nse_official"
+    fallback: "finnhub"
+    require_primary_ready: false
+  prices_validation:
+    primary: "zerodha"
+
+refresh_policy:
+  weekly_training_day: "FRI"
+  domains:
+    fundamentals:
+      cadence: "weekly"
+      max_age_days: 7
+      force_refresh_on_training_day: true
+    corporate_actions:
+      cadence: "daily"
+      max_age_days: 2
+    insider_transactions:
+      cadence: "daily"
+      max_age_days: 2
+    news_sentiment:
+      cadence: "daily"
+      max_age_days: 1
+
+training_guardrails:
+  required_ready_domains:
+    - fundamentals
+    - corporate_actions
+    - insider_transactions
+    - news_sentiment
+
+data_quality:
+  min_ohlcv_quality_score: 70
+  integrity_stock_move_pct: 0.25
+  integrity_index_move_pct: 0.20
+  integrity_signflip_pct: 0.40
+  integrity_signflip_window: 5
+  integrity_staleness_trading_days: 2
+  corp_action_match_window: 5
+  integrity_auto_heal: true
+  index_symbols: [NSEBANK, CNXAUTO, CNXENERGY, CNXFMCG, CNXINFRA, CNXIT, CNXMEDIA, CNXMETAL, CNXPHARMA, CNXREALTY]
+  # Known legitimate extreme market events — exempt from unbacked_discontinuity flagging.
+  # These are real price moves, not data errors or unadjusted splits.
+  known_events:
+    - {symbol: ADANIENT,   date: "2023-02-01", reason: "Hindenburg Research report triggered 50%+ crash in Adani stocks"}
+    - {symbol: ADANIENT,   date: "2023-02-02", reason: "Hindenburg crash day 2"}
+    - {symbol: INDUSINDBK, date: "2020-03-26", reason: "COVID-crash bounce — extreme illiquidity rebound after 50% drawdown"}
+    - {symbol: INDUSINDBK, date: "2025-03-11", reason: "IndusInd Bank disclosed ~₹2000cr derivatives accounting discrepancy"}
+
+news:
+  provider: "alphavantage"
+  lookback_days: 7
+  feature_lag_days: 1
+  raw_articles_enabled: true
+  min_relevance_score: 0.5
+  alphavantage_topics:
+    - "Economy of India"
+    - "Financial Markets India"
+    - "NSE"
+    - "BSE"
+    - "Earnings"
+    - "Mergers & Acquisitions"
+    - "Technology"
+    - "Manufacturing"
+    - "IPO"
+    - "Blockchain"
+  source_weights:
+    Reuters: 1.25
+    Bloomberg: 1.25
+    Mint: 1.15
+    Business Standard: 1.15
+    Economic Times: 1.20
+    CNBC: 1.10
+    Moneycontrol: 1.05
+  sentiment_window_days: 7
+
+fundamentals:
+  include_annual: true
+  include_quarterly: true
+
+fno_features:
+  enabled: true
+  input_dir: "FnO/outputs/option_chains"
+  merge_tolerance_days: 7
+
+price_validation:
+  enabled: true
+  report_dir: "validation"
+  fail_on_empty_report: true
+  fail_on_flagged: true
+  max_abs_close_return_pct: 50.0
+
+# 5) Base output directory (features/models/backtests will live under this)
+output_dir: "stocks/outputs"
+
+# 6) Column names in feature files
+price_column: "close"
+date_column: "date"
+high_column: "high"
+low_column: "low"
+volume_column: "volume"
+direction_column: "direction"
+ticker_column: "Ticker"
+
+# 7) Multi-horizon targets used across training/prediction/backtests
+#    (We standardize on these for MVP)
+multi_horizon: [1, 5, 21, 63]
+
+# 8) Train/test split (time-series split)
+test_split: 0.2
+
+# 9) XGBoost hyperparameters
+xgb_cls_params:
+  objective: "binary:logistic"
+  eval_metric: "logloss"
+  use_label_encoder: false
+xgb_cls_rounds: 50
+
+xgb_reg_params:
+  objective: "reg:squarederror"
+  eval_metric: "rmse"
+  max_depth: 4
+
+# 9b) Training & governance knobs (added by training-and-governance fix PR)
+# See plan: /Users/jigyasaraghav/.claude/plans/here-we-got-some-keen-kite.md
+training:
+  # Emergency-only rollback. Default false: candidate model is fit on train
+  # only with early stopping on val; the saved model equals the diagnosed
+  # model. Setting true reverts to legacy train+val refit (loses honest val
+  # diagnostics — use only as a smoke-test escape hatch).
+  refit_on_train_val: false
+  early_stopping_rounds: 50
+  n_estimators_cap: 200          # cap inside GridSearchCV (smaller = more conservative)
+  n_estimators_post_grid_cap: 400  # cap for post-grid refit with early stopping
+  gridsearch_scorer_classifier: safe_roc_auc  # was balanced_accuracy
+  grid_search_n_jobs: 1          # avoid nested parallelism on macOS sandbox
+  xgb_n_jobs: 1
+  # Walk-forward governance gate (Phase 1 Week 3)
+  # Set walkforward_gate: false to skip during smoke runs / unit tests
+  walkforward_gate: true
+  walkforward_n_folds: 6         # inline folds; ~3x training cost
+  decision_threshold:
+    method: youden_j             # "youden_j" or "fixed"
+    fixed_value: 0.5
+    clip_min: 0.35
+    clip_max: 0.65
+    min_val_rows: 30
+
+# 10) LSTM hyperparameters
+lstm_params:
+  window_length: 60
+  lstm_units: [64, 32]
+  dropout_rate: 0.3
+  learning_rate: 0.0001
+  epochs: 30
+  batch_size: 32
+
+# 11) Drift detection (optional)
+drift_window: 50
+drift_threshold: 0.1
+
+# 12) Legacy XGB filenames (kept for backward compatibility; our new predictors
+#     dynamically load xgb_close_regressor_t+N_SYMBOL.pkl files)
+ticker_encoder_file: "ticker_encoder.pkl"
+xgb_models:
+  direction: "xgb_direction_classifier.pkl"
+  close:     "xgb_close_regressor.pkl"
+  multi_t+3: "xgb_multi_t+3.pkl"
+  multi_t+5: "xgb_multi_t+5.pkl"
+  multi_t+7: "xgb_multi_t+7.pkl"
+  High_t+1:  "xgb_High_t+1.pkl"
+  Low_t+1:   "xgb_Low_t+1.pkl"
+
+# 13) Feature engineering knobs
+features:
+  min_rows: 100
+  ma_windows: [3, 5, 10]
+  zscore_window: 20
+  momentum_window: 10
+  # volatility_window: 10
+regime:
+  volatility_window: 20  
+
+# Derived/explicit directories
+features_dir: "stocks/outputs/features"
+
+macro:
+  input_dir: "stocks/outputs/macro"
+  fill_method: "ffill"
+  indicators:
+    GDP: "NY.GDP.MKTP.CD"
+    CPI: "FP.CPI.TOTL"
+    UNEMPLOYMENT: "SL.UEM.TOTL.ZS"
+
+# LLM provider for narrative synthesis (Daily Brief, earnings summaries, etc.)
+llm:
+  provider: claude              # "claude" | "openai"
+  model: claude-sonnet-4-6     # Claude Sonnet 4.6 for synthesis tasks
+  max_tokens: 1024
+  temperature: 0.2              # factual synthesis — low creativity
+
+sentiment:
+  enabled: true
+  engine: hybrid
+  model: gpt-5
+  max_workers: 5
+  use_finbert: true
+  use_openai: true
+  provider_confidence_threshold: 0.6
+  finbert_confidence_threshold: 0.7
+  openai_confidence_threshold: 0.55
+  finbert_model_name: ProsusAI/finbert
+
+social:
+  reddit:
+    enabled: false
+    lookback_days: 7
+    limit_per_query: 20
+    subreddits:
+      - IndianStockMarket
+      - IndiaInvestments
+
+transformer_params:
+  window_length: 60
+  num_heads: 4
+  key_dim: 16
+  ff_dim: 64
+  dropout_rate: 0.2
+  learning_rate: 0.0001
+  epochs: 30
+  batch_size: 32
+
+# 14) Interpretation (Buy/Hold/Sell) profiles used by recommendation layer
+interpretation_params:
+  default_profile: balanced
+  profiles:
+    conservative:
+      confidence_threshold: 0.65
+      buy_threshold_percent: 2.5
+      sell_threshold_percent: -2.5
+    balanced:
+      confidence_threshold: 0.55
+      buy_threshold_percent: 2.0
+      sell_threshold_percent: -2.0
+    aggressive:
+      confidence_threshold: 0.50
+      buy_threshold_percent: 1.0
+      sell_threshold_percent: -1.0
+
+# ---------------------------------------------------------------------------
+# Phase 5 — Targeted ML Predictions (excess_return + vol_adjusted_return)
+# ---------------------------------------------------------------------------
+phase5:
+  # MVP universe: top-10 NSE large-caps by market cap / liquidity (May 2026)
+  mvp_symbols:
+    - HDFCBANK
+    - RELIANCE
+    - TCS
+    - ICICIBANK
+    - INFY
+    - BHARTIARTL
+    - SBIN
+    - BAJFINANCE
+    - AXISBANK
+    - HCLTECH
+  # Target types to train (both by default)
+  target_types:
+    - excess_return
+    - vol_adj_return
+  # NIFTY lookback window for computing excess_return (trading days ~= years × 252)
+  nifty_lookback_days: 2000
+  # Signal thresholds for excess_return (decimal; applied in predict_targeted.py)
+  signal_thresholds:
+    excess_return:
+      strong_outperform:    0.003
+      moderate_outperform:  0.001
+      moderate_underperform: -0.001
+      strong_underperform:  -0.003
+    vol_adj_return:
+      strong_outperform:    0.0002
+      moderate_outperform:  0.00005
+      moderate_underperform: -0.00005
+      strong_underperform:  -0.0002
+
+ENABLE_LIVE_PRICES : True      # set False if Zerodha auth breaks
+EOD_EVAL_TIME : "15:45"
+
+model_signals:
+  thresholds:
+    accuracy:
+      good: 0.6
+      warning: 0.5
+
+    error_pct:
+      good: 3.0
+
+  confidence:
+    overconfidence_gap: 0.15   # 15% gap
+
+  labels:
+    good: "GOOD"
+    warning: "WARNING"
+    critical: "CRITICAL"
+    overconfident_suffix: " (OVERCONFIDENT)"
