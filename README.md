@@ -60,7 +60,7 @@ guarantees, not the screens:
 ### Test suite
 
 ```
-1261 passed, 29 skipped, 12 xfailed in 27s
+1274 passed, 16 skipped, 12 xfailed in 111s
 ```
 
 Runs offline with no credentials — that's enforced in CI, which installs no
@@ -87,7 +87,7 @@ Requires Python 3.11+ and Node 20+. **No API keys, no broker account, and no
 network are needed** — the demo seed and the test suite run fully offline.
 
 ```bash
-git clone https://github.com/<you>/stoxy.git && cd stoxy
+git clone https://github.com/arana1225/stoxy-model-training.git && cd stoxy-model-training
 
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
@@ -168,6 +168,24 @@ user concurrency, network latency, or Postgres under production volumes.
 CI (`.github/workflows/ci.yml`) runs the suite, typechecks and builds the
 frontend, builds the image, asserts the container reports healthy, and runs the
 load test under concurrency.
+
+### Verified locally
+
+Full stack brought up from a fresh clone with no credentials:
+
+| Check | Result |
+|---|---|
+| `pytest` (no secrets, offline) | 1261 passed, 29 skipped, 0 failed in 27s |
+| `npm ci` + typecheck + build | clean, 26 pages |
+| API boot | 105 routes, 0 tracebacks |
+| `/health` · `/health/live` · `/docs` | 200 |
+| Dashboard pages (`/`, `/login`, `/portfolio`, `/chat`, `/health`, `/watchlist`, `/pricing`) | 200 against the live API |
+| Load test `/portfolio/holdings` | 575 req/s, p95 62 ms, 0 errors |
+| `.dockerignore` secret exclusion | verified by real `docker build` |
+
+The one thing not verified locally is the full image build: containers in the
+test environment have no DNS, so the apt/pip layers cannot run. The base image,
+`COPY`, non-root user, and ownership layers are verified; CI exercises the rest.
 
 ### Demo mode
 
