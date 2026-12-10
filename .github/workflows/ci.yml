@@ -103,8 +103,22 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      # next/font/google fetches font metadata from Google at BUILD time, so a
+      # transient network blip fails the whole build (observed once locally:
+      # "Cannot read properties of null" from the font loader, green on retry).
+      # Retry rather than treat an upstream hiccup as a code failure.
       - name: Production build
-        run: npm run build
+        run: |
+          for attempt in 1 2 3; do
+            echo "::group::build attempt $attempt"
+            if npm run build; then echo "::endgroup::"; exit 0; fi
+            echo "::endgroup::"
+            echo "build attempt $attempt failed; retrying in 15s"
+            rm -rf .next
+            sleep 15
+          done
+          echo "build failed after 3 attempts"
+          exit 1
 
   docker:
     name: Docker image
